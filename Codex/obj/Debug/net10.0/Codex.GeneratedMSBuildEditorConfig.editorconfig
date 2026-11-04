@@ -8,8 +8,8 @@ build_property.AvaloniaNameGeneratorViewFileNamingStrategy = NamespaceAndClassNa
 build_property.AvaloniaNameGeneratorAttachDevTools = true
 build_property.AvaloniaUseCompiledBindingsByDefault = true
 build_property.AvaloniaMainPackageVersion = 12.1.4
-build_property.AvaloniaPreviewerNetCoreToolPath = /home/mathieu/.nuget/packages/avalonia/12.1.4/buildTransitive//../tools/net8.0/designer/Avalonia.Designer.HostApp.dll
-build_property.AvaloniaResourcePaths = /home/mathieu/Documents/School/Cegep/AppDev/AppDev-LIA/Codex/Assets/avalonia-logo.ico,/home/mathieu/Documents/School/Cegep/AppDev/AppDev-LIA/Codex/App.axaml,/home/mathieu/Documents/School/Cegep/AppDev/AppDev-LIA/Codex/Views/MainWindow.axaml
+build_property.AvaloniaPreviewerNetCoreToolPath = /home/siwick/.nuget/packages/avalonia/12.1.4/buildTransitive//../tools/net8.0/designer/Avalonia.Designer.HostApp.dll
+build_property.AvaloniaResourcePaths = /home/siwick/School/AppDev/FinalProject/AppDev1-LIA/Codex/Assets/avalonia-logo.ico,/home/siwick/School/AppDev/FinalProject/AppDev1-LIA/Codex/App.axaml,/home/siwick/School/AppDev/FinalProject/AppDev1-LIA/Codex/Views/MainWindow.axaml
 build_property.MvvmToolkitEnableINotifyPropertyChangingSupport = true
 build_property._MvvmToolkitIsUsingWindowsRuntimePack = false
 build_property.CsWinRTComponent = 
@@ -27,14 +27,14 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property.EntryPointFilePath = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = Codex
-build_property.ProjectDir = /home/mathieu/Documents/School/Cegep/AppDev/AppDev-LIA/Codex/
+build_property.ProjectDir = /home/siwick/School/AppDev/FinalProject/AppDev1-LIA/Codex/
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[/home/mathieu/Documents/School/Cegep/AppDev/AppDev-LIA/Codex/App.axaml]
+[/home/siwick/School/AppDev/FinalProject/AppDev1-LIA/Codex/App.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[/home/mathieu/Documents/School/Cegep/AppDev/AppDev-LIA/Codex/Views/MainWindow.axaml]
+[/home/siwick/School/AppDev/FinalProject/AppDev1-LIA/Codex/Views/MainWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml

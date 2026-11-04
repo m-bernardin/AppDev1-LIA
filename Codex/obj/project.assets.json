@@ -1673,19 +1673,19 @@
     ]
   },
   "packageFolders": {
-    "/home/mathieu/.nuget/packages/": {}
+    "/home/siwick/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/mathieu/Documents/School/Cegep/AppDev/AppDev-LIA/Codex/Codex.csproj",
+      "projectUniqueName": "/home/siwick/School/AppDev/FinalProject/AppDev1-LIA/Codex/Codex.csproj",
       "projectName": "Codex",
-      "projectPath": "/home/mathieu/Documents/School/Cegep/AppDev/AppDev-LIA/Codex/Codex.csproj",
-      "packagesPath": "/home/mathieu/.nuget/packages/",
-      "outputPath": "/home/mathieu/Documents/School/Cegep/AppDev/AppDev-LIA/Codex/obj/",
+      "projectPath": "/home/siwick/School/AppDev/FinalProject/AppDev1-LIA/Codex/Codex.csproj",
+      "packagesPath": "/home/siwick/.nuget/packages/",
+      "outputPath": "/home/siwick/School/AppDev/FinalProject/AppDev1-LIA/Codex/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/home/mathieu/.nuget/NuGet/NuGet.Config"
+        "/home/siwick/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
@@ -1758,7 +1758,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.402/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.403/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",
