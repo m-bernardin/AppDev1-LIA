@@ -67,6 +67,7 @@ public class Database
                         REFERENCES CataloguedCards(cardId)
                 );
             """;
+            createBans.ExecuteNonQuery();
             using var createCollections=connection.CreateCommand();
             createCollections.CommandText="""
                 CREATE TABLE IF NOT EXISTS Collections(
@@ -75,9 +76,9 @@ public class Database
                     name TEXT,
                     type TEXT,
                     imageUrl TEXT,
-                    CONSTRAINT PK_Collecctions PRIMARY KEY(collectionId),
-                    CONSTRAINT FK_Collections_Format FOREIGN KEY (formatId)
-                        REFERENCES Format(formatId)
+                    CONSTRAINT PK_Collections PRIMARY KEY(collectionId),
+                    CONSTRAINT FK_Collections_Formats FOREIGN KEY (formatId)
+                        REFERENCES Formats(formatId)
                     );
                 """;
             createCollections.ExecuteNonQuery();

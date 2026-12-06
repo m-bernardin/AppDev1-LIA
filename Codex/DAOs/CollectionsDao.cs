@@ -13,7 +13,7 @@ public class CollectionsDao {
         List<Binder> binders=new List<Binder>();
         while (reader.Read())
         {
-            binders.Add(new Binder(reader.GetInt32(0),reader.GetString(1),reader.GetString(2)));
+            binders.Add(new Binder(reader.GetInt32(0),reader.GetString(2),reader.GetString(3)));
         }
         return binders;
     }
@@ -134,11 +134,17 @@ public class CollectionsDao {
         {
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
+            using var foreignKey=connection.CreateCommand();
+            foreignKey.CommandText="PRAGMA foreign_keys = 1;";
+            foreignKey.ExecuteNonQuery();
             using var add=connection.CreateCommand();
             add.CommandText="INSERT INTO CardLinks(cardId,collectionId,premier) VALUES($cardId,$collectionId,$premier);";
             add.Parameters.AddWithValue("$cardId",cardId);
             add.Parameters.AddWithValue("$collectionId",collectionId);
             add.Parameters.AddWithValue("$premier",premier);
+            Console.WriteLine(add.CommandText);
+            Console.WriteLine(add.Parameters[0].Value);
+            Console.WriteLine(add.Parameters[1].Value);
             add.ExecuteNonQuery();
             return true;
         }catch(SqliteException e)
