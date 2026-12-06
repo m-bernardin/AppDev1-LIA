@@ -13,19 +13,19 @@ using CommunityToolkit.Mvvm.Input;
 namespace Codex.ViewModels;
 
 public partial class MainViewModel : ViewModelBase{
-    public async Task<List<Button>> BuildBinders(){
+    public List<Button> BuildBinders(){
         List<CardCollection> collections=new List<CardCollection>();
         List<Binder> binders=CollectionsDao.GetBinders();
         foreach(Binder binder in binders)collections.Add(binder);
-        return await BuildCollection(collections);
+        return BuildCollection(collections);
     }
-    public async Task<List<Button>> BuildDecks(){
+    public List<Button> BuildDecks(){
         List<CardCollection> collections=new List<CardCollection>();
         List<Deck> decks=CollectionsDao.GetDecks();
         foreach(Deck deck in decks)collections.Add(deck);
-        return await BuildCollection(collections);
+        return BuildCollection(collections);
     }
-    public async Task<List<Button>> BuildCollection(List<CardCollection> collections){
+    public List<Button> BuildCollection(List<CardCollection> collections){
         List<Button> boxes=new List<Button>();
         foreach(CardCollection collection in collections){
             Button build=new Button(){
@@ -35,7 +35,7 @@ public partial class MainViewModel : ViewModelBase{
             StackPanel content=new StackPanel();
             Image image=new Image();
             // TODO add check for connectivity
-            await LoadImage(collection.FaceImageURL,image);
+            LoadImage(collection.FaceImageURL,image);
             TextBlock title=new TextBlock();
             title.Text=collection.Name;
             content.Children.Add(image);
