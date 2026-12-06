@@ -1,0 +1,36 @@
+<!--TODO set Icon property to our icon-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Codex.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Codex.Views.CollectionWindow"
+        x:DataType="vm:CollectionWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Codex">
+
+    <Design.DataContext>
+        <vm:MainViewModel/>
+    </Design.DataContext>
+    <StackPanel>
+        <Label x:Name="titleLabel" Content="collectionName"/>
+        <WrapPanel x:Name="menuPanel">
+            <Button x:Name="addButton" Content="_Add Cards"/>
+            <TextBox x:Name="searchBox" TextAlignment="Center" PlaceholderText="t:book o:spell t:creature"/>
+            <Button x:Name="infoButton">
+                <StackPanel Orientation="Horizontal">
+                    <PathIcon Data=""/>
+                    <TextBlock Text="Info" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+        </WrapPanel>
+        <WrapPanel x:Name="cardsPanel">
+            <Rectangle Fill="Navy" Width="80" Height="80" />
+            <Rectangle Fill="Yellow" Width="80" Height="80" />
+            <Rectangle Fill="Green" Width="80" Height="80" />
+            <Rectangle Fill="Red" Width="80" Height="80" />
+            <Rectangle Fill="Purple" Width="80" Height="80" />
+        </WrapPanel>
+    </StackPanel>
+</Window>

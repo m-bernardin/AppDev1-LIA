@@ -1,3 +1,4 @@
+<!--TODO set Icon property to our icon-->
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Codex.ViewModels"
@@ -10,13 +11,54 @@
         Title="Codex">
 
     <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainViewModel />
+        <vm:MainViewModel/>
     </Design.DataContext>
-
-    <TextBox Text="{Binding Greeting}"
-             HorizontalAlignment="Center"
-             VerticalAlignment="Center" />
-
+    <StackPanel>
+        <DockPanel x:Name="headerPanel">
+            <Label Content="Codex" x:Name="titleLbl" DockPanel.Dock="Left"/>
+            <Menu DockPanel.Dock="Right" x:Name="navMenu">
+                <!--TODO make button content images-->
+                <!--TODO add onclicks to buttons-->
+                <MenuItem x:Name="collectionItem" Header="_Collection">
+                    <MenuItem.Icon>
+                        <!--TODO make this good
+                        <TextBlock FontFamily="avares://MyApp/Assets/#FontAwesome" Text="p" />
+                        -->
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="wishlistItem" Header="_Wishlist">
+                    <MenuItem.Icon>
+                        <!--TODO make this good
+                        <TextBlock FontFamily="avares://MyApp/Assets/#FontAwesome" Text="p" />
+                        -->
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="themesItem" Header="_Themes">
+                    <MenuItem.Icon>
+                        <!--TODO make this good
+                        <TextBlock FontFamily="avares://MyApp/Assets/#FontAwesome" Text="p" />
+                        -->
+                    </MenuItem.Icon>
+                    <MenuItem x:Name="dummyItem1" Header="dummy_1" ToggleType="Radio" GroupName="dummyGroup"/>
+                    <MenuItem x:Name="dummyItem2" Header="dummy_2" ToggleType="Radio" GroupName="dummyGroup"/>
+                    <MenuItem x:Name="dummyItem3" Header="dummy_3" ToggleType="Radio" GroupName="dummyGroup"/>
+                    <MenuItem x:Name="dummyItem4" Header="dummy_4" ToggleType="Radio" GroupName="dummyGroup">
+                        <MenuItem x:Name="subdummyItem1" Header="subdummy_1" ToggleType="Radio" GroupName="dummyGroup"/>
+                    </MenuItem>
+                </MenuItem>
+            </Menu>
+        </DockPanel>
+        <Label Content="_Binders" Target="bindersPanel"/>
+        <WrapPanel x:Name="bindersPanel">
+            <!--TODO replace placeholders-->
+            <Rectangle Fill="Navy" Width="80" Height="80" />
+            <Rectangle Fill="Yellow" Width="80" Height="80" />
+            <Rectangle Fill="Green" Width="80" Height="80" />
+            <Rectangle Fill="Red" Width="80" Height="80" />
+            <Rectangle Fill="Purple" Width="80" Height="80" />
+        </WrapPanel>
+        <Label Content="_Decks" Target="decksPanel"></Label>
+        <WrapPanel x:Name="decksPanel">
+        </WrapPanel>
+    </StackPanel>
 </Window>
