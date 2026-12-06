@@ -14,13 +14,12 @@
         <vm:MainViewModel/>
     </Design.DataContext>
     <StackPanel x:Name="wrapper">
-        <Button Content="click me" Command="{Binding LoadCollectionCommand}"/>
         <DockPanel x:Name="headerPanel">
             <Label Content="Codex" x:Name="titleLbl" DockPanel.Dock="Left"/>
             <Menu DockPanel.Dock="Right" x:Name="navMenu">
                 <!--TODO add onclicks to buttons-->
-                <MenuItem x:Name="collectionItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="󰘹"/>
-                <MenuItem x:Name="wishlistItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="󱣠"/>
+                <MenuItem x:Name="collectionItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="󰘹" Command="{Binding LoadCollectionCommand}" CommandParameter="1"/>
+                <MenuItem x:Name="wishlistItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="󱣠" Command="{Binding LoadCollectionCommand}" CommandParameter="2"/>
                 <MenuItem x:Name="themesItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="">
                     <MenuItem x:Name="dummyItem1" Header="dummy_1" ToggleType="Radio" GroupName="dummyGroup"/>
                     <MenuItem x:Name="dummyItem2" Header="dummy_2" ToggleType="Radio" GroupName="dummyGroup"/>
