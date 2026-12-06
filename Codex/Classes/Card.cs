@@ -4,8 +4,8 @@ using System.Security.Cryptography.X509Certificates;
 
 public class Card
 {
-    public string Id{get;set;}
-    public DateTime DateAdded{get;set;}
+    public int Id{get;set;}
+    public int DateAdded{get;set;}
     public double InitialPrice{get;set;}
     public string ScryfallUUID{get;set;}
     public string Name{get;set;}
@@ -20,7 +20,7 @@ public class Card
     public string CollectorCode{get;set;}
     public double LastKnownPrice{get;set;}
     public string FlavourText{get;set;}
-    public Card(string id,DateTime dateAdded,double initialPrice,string scryfallUUID,string name,string manaCost,string artUrl,string oracleText,int power,int toughness,
+    public Card(int id,int dateAdded,double initialPrice,string scryfallUUID,string name,string manaCost,string artUrl,string oracleText,int power,int toughness,
     string typeLine,string treatment,string setCode,string collectorCode,double lastKnownPrice,string flavourText)
     {
         Id=id;
