@@ -45,7 +45,7 @@ public class CardDao
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var add=connection.CreateCommand();
-            add.CommandText="INSERT INTO CataloguedCards(dateAdded,initialPrice,scryfallUUID,name,manaCost,imageAddress,oracleText,power,toughness,typeLine,treatment,setCode,collectorCode,lastKnownPrice,flavourText) VALUES($dateAdded,$initialPrice,$scryfallUUID,$name,$manaCost,$imageAddress,$oracleText,$power,$toughness,$typeLine,$treatment,$setCode,$collectorCode,$lastKnownPrice,$flavourText)";
+            add.CommandText="INSERT INTO CataloguedCards(dateAdded,initialPrice,scryfallUUID,name,manaCost,imageAddress,oracleText,power,toughness,typeLine,treatment,setCode,collectorCode,lastKnownPrice,flavourText) VALUES($dateAdded,$initialPrice,$scryfallUUID,$name,$manaCost,$imageAddress,$oracleText,$power,$toughness,$typeLine,$treatment,$setCode,$collectorCode,$lastKnownPrice,$flavourText);";
             add.Parameters.AddWithValue("$dateAdded",card.DateAdded);
             add.Parameters.AddWithValue("$initialPrice",card.InitialPrice);
             add.Parameters.AddWithValue("$scryfallUUID",card.ScryfallUUID);
