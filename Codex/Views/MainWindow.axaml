@@ -14,13 +14,12 @@
         <vm:MainViewModel/>
     </Design.DataContext>
     <StackPanel x:Name="wrapper">
-        <Button Content="click me" Command="{Binding LoadCollectionCommand}"/>
         <DockPanel x:Name="headerPanel">
             <Label Content="Codex" x:Name="titleLbl" DockPanel.Dock="Left"/>
             <Menu DockPanel.Dock="Right" x:Name="navMenu">
                 <!--TODO add onclicks to buttons-->
-                <MenuItem x:Name="collectionItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="󰘹"/>
-                <MenuItem x:Name="wishlistItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="󱣠"/>
+                <MenuItem x:Name="collectionItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="󰘹" Command="{Binding LoadCollectionCommand}" CommandParameter="1"/>
+                <MenuItem x:Name="wishlistItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="󱣠" Command="{Binding LoadCollectionCommand}" CommandParameter="2"/>
                 <MenuItem x:Name="themesItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="">
                     <MenuItem x:Name="dummyItem1" Header="dummy_1" ToggleType="Radio" GroupName="dummyGroup"/>
                     <MenuItem x:Name="dummyItem2" Header="dummy_2" ToggleType="Radio" GroupName="dummyGroup"/>
@@ -32,16 +31,8 @@
             </Menu>
         </DockPanel>
         <Label Content="_Binders" Target="bindersPanel"/>
-        <WrapPanel x:Name="bindersPanel">
-            <!--TODO replace placeholders-->
-            <Rectangle Fill="Navy" Width="80" Height="80" />
-            <Rectangle Fill="Yellow" Width="80" Height="80" />
-            <Rectangle Fill="Green" Width="80" Height="80" />
-            <Rectangle Fill="Red" Width="80" Height="80" />
-            <Rectangle Fill="Purple" Width="80" Height="80" />
-        </WrapPanel>
-        <Label Content="_Decks" Target="decksPanel"></Label>
-        <WrapPanel x:Name="decksPanel">
-        </WrapPanel>
+        <WrapPanel x:Name="bindersPanel"/>
+        <Label Content="_Decks" Target="decksPanel"/>
+        <WrapPanel x:Name="decksPanel"/>
     </StackPanel>
 </Window>
