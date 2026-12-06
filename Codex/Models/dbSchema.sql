@@ -45,7 +45,7 @@ CREATE TABLE Collections(
     collectionId INTEGER,
     formatId INTEGER,
     name TEXT,
-
+    type TEXT,
     CONSTRAINT PK_Collecctions PRIMARY KEY(collectionId),
     CONSTRAINT FK_Collections_Format FOREIGN KEY (formatId)
         REFERENCES Format(formatId)

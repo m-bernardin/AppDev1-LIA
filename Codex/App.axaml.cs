@@ -10,6 +10,7 @@ public partial class App : Application
 {
     public override void Initialize()
     {
+        Database.Initialize();
         AvaloniaXamlLoader.Load(this);
     }
 
