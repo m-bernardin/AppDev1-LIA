@@ -87,6 +87,7 @@ public class Database
                         linkId INTEGER,
                         cardId INTEGER,
                         collectionId INTEGER,
+                        premier BOOLEAN,
 
                         CONSTRAINT PK_CardLinks PRIMARY KEY(linkId AUTOINCREMENT),
                         CONSTRAINT FK_CardLinks_CataloguedCards FOREIGN KEY (cardId)

@@ -24,7 +24,7 @@ public class CollectionsDao {
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var add=connection.CreateCommand();
-            add.CommandText="INSERT INTO Collections(name,type,imageUrl) VALUES($name,'BINDER',$imageUrl)";
+            add.CommandText="INSERT INTO Collections(name,type,imageUrl) VALUES($name,'BINDER',$imageUrl);";
             add.Parameters.AddWithValue("$name",binder.Name);
             add.Parameters.AddWithValue("$imageUrl",binder.FaceImageURL);
             add.ExecuteNonQuery();
@@ -42,7 +42,7 @@ public class CollectionsDao {
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var del=connection.CreateCommand();
-            del.CommandText="DELETE FROM Collections WHERE collectionId=$id";
+            del.CommandText="DELETE FROM Collections WHERE collectionId=$id;";
             del.Parameters.AddWithValue("$name",collection.Id);
             del.ExecuteNonQuery();
             return true;
@@ -59,7 +59,7 @@ public class CollectionsDao {
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var add=connection.CreateCommand();
-            add.CommandText="UPDATE Collections SET name=$name,imageUrl=$imageUrl";
+            add.CommandText="UPDATE Collections SET name=$name,imageUrl=$imageUrl;";
             add.Parameters.AddWithValue("$name",binder.Name);
             add.Parameters.AddWithValue("$imageUrl",binder.FaceImageURL);
             add.ExecuteNonQuery();
@@ -81,7 +81,7 @@ public class CollectionsDao {
         while (reader.Read())
         {
             using var getFormat=connection.CreateCommand();
-            getFormat.CommandText="SELECT * FROM Formats WHERE formatId=$formatId";
+            getFormat.CommandText="SELECT * FROM Formats WHERE formatId=$formatId;";
             getFormat.Parameters.AddWithValue("$formatId",reader.GetInt32(1));
             using var reader2=getFormat.ExecuteReader();
             reader2.Read();
@@ -97,7 +97,7 @@ public class CollectionsDao {
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var add=connection.CreateCommand();
-            add.CommandText="INSERT INTO Collections(formatId,name,type,imageUrl) VALUES($formatId,$name,'DECK',$imageUrl)";
+            add.CommandText="INSERT INTO Collections(formatId,name,type,imageUrl) VALUES($formatId,$name,'DECK',$imageUrl);";
             add.Parameters.AddWithValue("$formatId",deck.PlayFormat.Id);
             add.Parameters.AddWithValue("$name",deck.Name);
             add.Parameters.AddWithValue("$imageUrl",deck.FaceImageURL);
@@ -116,10 +116,66 @@ public class CollectionsDao {
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var add=connection.CreateCommand();
-            add.CommandText="UPDATE Collections SET formatId=$formatId,name=$name,imageUrl=$imageUrl";
+            add.CommandText="UPDATE Collections SET formatId=$formatId,name=$name,imageUrl=$imageUrl;";
             add.Parameters.AddWithValue("$format",deck.PlayFormat.Id);
             add.Parameters.AddWithValue("$name",deck.Name);
             add.Parameters.AddWithValue("$imageUrl",deck.FaceImageURL);
+            add.ExecuteNonQuery();
+            return true;
+        }catch(SqliteException e)
+        {
+            Console.WriteLine(e);
+            return false;
+        }
+    }
+    public static bool AddCardToCollection(Card card,CardCollection collection,bool premier)
+    {
+        try
+        {
+            using var connection= new SqliteConnection(Database.GetDBSource());
+            connection.Open();
+            using var add=connection.CreateCommand();
+            add.CommandText="INSERT INTO CardLinks(cardId,collectionId,premier) VALUES($cardId,$collectionId,$premier);";
+            add.Parameters.AddWithValue("$cardId",card.Id);
+            add.Parameters.AddWithValue("$collectionId",collection.Id);
+            add.Parameters.AddWithValue("$premier",premier);
+            add.ExecuteNonQuery();
+            return true;
+        }catch(SqliteException e)
+        {
+            Console.WriteLine(e);
+            return false;
+        }
+    }
+    public static bool RemoveCardFromCollection(Card card,CardCollection collection)
+    {
+        try
+        {
+            using var connection= new SqliteConnection(Database.GetDBSource());
+            connection.Open();
+            using var add=connection.CreateCommand();
+            add.CommandText="DELETE CardLinks WHERE cardId=$cardId AND collectionId=$collectionId;";
+            add.Parameters.AddWithValue("$cardId",card.Id);
+            add.Parameters.AddWithValue("$collectionId",collection.Id);
+            add.ExecuteNonQuery();
+            return true;
+        }catch(SqliteException e)
+        {
+            Console.WriteLine(e);
+            return false;
+        }
+    }
+    public static bool UpdatePremier(Card card,CardCollection collection,bool premier)
+    {
+        try
+        {
+            using var connection= new SqliteConnection(Database.GetDBSource());
+            connection.Open();
+            using var add=connection.CreateCommand();
+            add.CommandText="UPDATE CardLinks SET premier=$premier WHERE cardId=$cardId AND collectionId=$collectionId;";
+            add.Parameters.AddWithValue("$cardId",card.Id);
+            add.Parameters.AddWithValue("$collectionId",collection.Id);
+            add.Parameters.AddWithValue("$premier",premier);
             add.ExecuteNonQuery();
             return true;
         }catch(SqliteException e)
