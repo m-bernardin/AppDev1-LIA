@@ -83,7 +83,6 @@ classDiagram
     vm..>qi
     vm..>si
 ```
-
 ### Preliminary Entity Relationship Diagram
 ```mermaid
 erDiagram
