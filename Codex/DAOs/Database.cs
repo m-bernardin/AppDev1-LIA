@@ -1,0 +1,109 @@
+using System;
+using System.Security.Cryptography.X509Certificates;
+using Avalonia.Controls;
+using Microsoft.Data.Sqlite;
+
+public class Database
+{
+    private static string source="Data Source=Codex.db";
+    public static void Initialize()
+    {
+        try
+        {
+            using var connection=new SqliteConnection(source);
+            connection.Open();
+            using var createFormat=connection.CreateCommand();
+            createFormat.CommandText=@"CREATE TABLE IF NOT EXISTS Formats(
+                                        formatId INTEGER,
+                                        name TEXT,
+                                        deckSize INTEGER,
+                                        enforceColourIdentity BOOLEAN,
+                                        strictSize BOOLEAN,
+                                        premierCard BOOLEAN,
+                                        maxPremiers INTEGER,
+                                        minPremiers INTEGER,
+
+                                        CONSTRAINT PK_Formats PRIMARY KEY(formatId AUTOINCREMENT),
+                                        CONSTRAINT CH_deckSize_positive CHECK(deckSize>=0)
+                                    );
+                                    ";
+            createFormat.ExecuteNonQuery();
+            using var createCatalogue=connection.CreateCommand();
+            createCatalogue.CommandText="""
+                        CREATE TABLE IF NOT EXISTS CataloguedCards(
+                            cardId INTEGER,
+                            dateAdded INTEGER,
+                            initialPrice REAL,
+                            scryfallUUID TEXT,
+                            name TEXT,
+                            manaCost TEXT,
+                            imageAddress TEXT,
+                            oracleText TEXT,
+                            power INTEGER,
+                            toughness INTEGER,
+                            typeLine TEXT,
+                            treatment TEXT,
+                            setCode TEXT,
+                            collectorCode INTEGER,
+                            lastKnownPrice REAL,
+                            flavourText TEXT,
+
+                            CONSTRAINT PK_CataloguedCards PRIMARY KEY(cardId AUTOINCREMENT)
+                        );
+
+                    """;
+            createCatalogue.ExecuteNonQuery();
+            using var createBans=connection.CreateCommand();
+            createBans.CommandText="""
+                CREATE TABLE  IF NOT EXISTS Bans(
+                    banId INTEGER,
+                    formatId INTEGER,
+                    cardId INTEGER,
+
+                    CONSTRAINT PK_Bans PRIMARY KEY(banId AUTOINCREMENT),
+                    CONSTRAINT FK_Bans_Formats FOREIGN KEY (formatId)
+                        REFERENCES Formats(formatId),
+                    CONSTRAINT FK_Bans_CataloguedCards FOREIGN KEY (cardId)
+                        REFERENCES CataloguedCards(cardId)
+                );
+            """;
+            using var createCollections=connection.CreateCommand();
+            createCollections.CommandText="""
+                CREATE TABLE IF NOT EXISTS Collections(
+                    collectionId INTEGER,
+                    formatId INTEGER,
+                    name TEXT,
+                    type TEXT,
+                    imageUrl TEXT,
+                    CONSTRAINT PK_Collecctions PRIMARY KEY(collectionId),
+                    CONSTRAINT FK_Collections_Format FOREIGN KEY (formatId)
+                        REFERENCES Format(formatId)
+                    );
+                """;
+            createCollections.ExecuteNonQuery();
+            using var createLinks=connection.CreateCommand();
+            createLinks.CommandText="""
+                    CREATE TABLE IF NOT EXISTS CardLinks(
+                        linkId INTEGER,
+                        cardId INTEGER,
+                        collectionId INTEGER,
+
+                        CONSTRAINT PK_CardLinks PRIMARY KEY(linkId AUTOINCREMENT),
+                        CONSTRAINT FK_CardLinks_CataloguedCards FOREIGN KEY (cardId)
+                            REFERENCES CataloguedCards(cardId),
+                        CONSTRAINT FK_CardLinks_Collections FOREIGN KEY (collectionId)
+                            REFERENCES Collections(collectionId)
+                    );
+
+            """;
+            createLinks.ExecuteNonQuery();
+        }catch(SqliteException e)
+        {
+            Console.WriteLine(e);
+        }
+    }
+    public static string GetDBSource()
+    {
+        return source;
+    }
+}

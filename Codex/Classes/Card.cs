@@ -1,20 +1,44 @@
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 
 public class Card
 {
     public string Id{get;set;}
+    public DateTime DateAdded{get;set;}
+    public double InitialPrice{get;set;}
+    public string ScryfallUUID{get;set;}
     public string Name{get;set;}
-    public string Type;
-    public Queue<double> RecentPrices{get;set;}
+    public string ManaCost{get;set;}
     public string ArtUrl{get;set;}
-    public Card(string id,string name,string type,Queue<double> recentPrices,string artUrl)
+    public string OracleText{get;set;}
+    public int Power{get;set;}
+    public int Toughness{get;set;}
+    public string TypeLine{get;set;}
+    public string Treatment{get;set;}
+    public string SetCode{get;set;}
+    public string CollectorCode{get;set;}
+    public double LastKnownPrice{get;set;}
+    public string FlavourText{get;set;}
+    public Card(string id,DateTime dateAdded,double initialPrice,string scryfallUUID,string name,string manaCost,string artUrl,string oracleText,int power,int toughness,
+    string typeLine,string treatment,string setCode,string collectorCode,double lastKnownPrice,string flavourText)
     {
         Id=id;
+        DateAdded=dateAdded;
+        InitialPrice=initialPrice;
+        ScryfallUUID=scryfallUUID;
         Name=name;
-        Type=type;
-        RecentPrices=recentPrices;
+        ManaCost=manaCost;
         ArtUrl=artUrl;
+        OracleText=oracleText;
+        Power=power;
+        Toughness=toughness;
+        TypeLine=typeLine;
+        Treatment=treatment;
+        SetCode=setCode;
+        CollectorCode=collectorCode;
+        LastKnownPrice=lastKnownPrice;
+        FlavourText=flavourText;
     }
 
 }
