@@ -20,8 +20,9 @@ public class Card
     public string CollectorCode{get;set;}
     public double LastKnownPrice{get;set;}
     public string FlavourText{get;set;}
+    public List<string> Bans{get;set;}
     public Card(int id,int dateAdded,double initialPrice,string scryfallUUID,string name,string manaCost,string artUrl,string oracleText,int power,int toughness,
-    string typeLine,string treatment,string setCode,string collectorCode,double lastKnownPrice,string flavourText)
+    string typeLine,string treatment,string setCode,string collectorCode,double lastKnownPrice,string flavourText,List<string> bans)
     {
         Id=id;
         DateAdded=dateAdded;
@@ -39,6 +40,7 @@ public class Card
         CollectorCode=collectorCode;
         LastKnownPrice=lastKnownPrice;
         FlavourText=flavourText;
+        Bans=bans;
     }
     override public String ToString()
     {

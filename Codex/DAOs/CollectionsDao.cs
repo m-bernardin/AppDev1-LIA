@@ -35,7 +35,7 @@ public class CollectionsDao {
             return false;
         }
     }
-    public static bool RemoveCollection(CardCollection collection)
+    public static bool RemoveCollection(int id)
     {
         try
         {
@@ -43,7 +43,7 @@ public class CollectionsDao {
             connection.Open();
             using var del=connection.CreateCommand();
             del.CommandText="DELETE FROM Collections WHERE collectionId=$id;";
-            del.Parameters.AddWithValue("$name",collection.Id);
+            del.Parameters.AddWithValue("$name",id);
             del.ExecuteNonQuery();
             return true;
         }catch(SqliteException e)
@@ -128,7 +128,7 @@ public class CollectionsDao {
             return false;
         }
     }
-    public static bool AddCardToCollection(Card card,CardCollection collection,bool premier)
+    public static bool AddCardToCollection(int cardId,int collectionId,bool premier)
     {
         try
         {
@@ -136,8 +136,8 @@ public class CollectionsDao {
             connection.Open();
             using var add=connection.CreateCommand();
             add.CommandText="INSERT INTO CardLinks(cardId,collectionId,premier) VALUES($cardId,$collectionId,$premier);";
-            add.Parameters.AddWithValue("$cardId",card.Id);
-            add.Parameters.AddWithValue("$collectionId",collection.Id);
+            add.Parameters.AddWithValue("$cardId",cardId);
+            add.Parameters.AddWithValue("$collectionId",collectionId);
             add.Parameters.AddWithValue("$premier",premier);
             add.ExecuteNonQuery();
             return true;
@@ -147,7 +147,7 @@ public class CollectionsDao {
             return false;
         }
     }
-    public static bool RemoveCardFromCollection(Card card,CardCollection collection)
+    public static bool RemoveCardFromCollection(int cardId,int collectionId)
     {
         try
         {
@@ -155,8 +155,8 @@ public class CollectionsDao {
             connection.Open();
             using var add=connection.CreateCommand();
             add.CommandText="DELETE CardLinks WHERE cardId=$cardId AND collectionId=$collectionId;";
-            add.Parameters.AddWithValue("$cardId",card.Id);
-            add.Parameters.AddWithValue("$collectionId",collection.Id);
+            add.Parameters.AddWithValue("$cardId",cardId);
+            add.Parameters.AddWithValue("$collectionId",collectionId);
             add.ExecuteNonQuery();
             return true;
         }catch(SqliteException e)

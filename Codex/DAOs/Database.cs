@@ -62,7 +62,7 @@ public class Database
 
                     CONSTRAINT PK_Bans PRIMARY KEY(banId AUTOINCREMENT),
                     CONSTRAINT FK_Bans_Formats FOREIGN KEY (formatId)
-                        REFERENCES Formats(formatId),
+                        REFERENCES Formats(formatId) ON DELETE CASCADE,
                     CONSTRAINT FK_Bans_CataloguedCards FOREIGN KEY (cardId)
                         REFERENCES CataloguedCards(cardId)
                 );
@@ -91,9 +91,9 @@ public class Database
 
                         CONSTRAINT PK_CardLinks PRIMARY KEY(linkId AUTOINCREMENT),
                         CONSTRAINT FK_CardLinks_CataloguedCards FOREIGN KEY (cardId)
-                            REFERENCES CataloguedCards(cardId),
+                            REFERENCES CataloguedCards(cardId) ON DELETE CASCADE,
                         CONSTRAINT FK_CardLinks_Collections FOREIGN KEY (collectionId)
-                            REFERENCES Collections(collectionId)
+                            REFERENCES Collections(collectionId) ON DELETE CASCADE
                     );
 
             """;
