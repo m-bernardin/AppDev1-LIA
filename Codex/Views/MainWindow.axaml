@@ -13,32 +13,14 @@
     <Design.DataContext>
         <vm:MainViewModel/>
     </Design.DataContext>
-    <StackPanel>
+    <StackPanel x:Name="wrapper">
         <DockPanel x:Name="headerPanel">
             <Label Content="Codex" x:Name="titleLbl" DockPanel.Dock="Left"/>
             <Menu DockPanel.Dock="Right" x:Name="navMenu">
-                <!--TODO make button content images-->
                 <!--TODO add onclicks to buttons-->
-                <MenuItem x:Name="collectionItem" Header="_Collection">
-                    <MenuItem.Icon>
-                        <!--TODO make this good
-                        <TextBlock FontFamily="avares://MyApp/Assets/#FontAwesome" Text="p" />
-                        -->
-                    </MenuItem.Icon>
-                </MenuItem>
-                <MenuItem x:Name="wishlistItem" Header="_Wishlist">
-                    <MenuItem.Icon>
-                        <!--TODO make this good
-                        <TextBlock FontFamily="avares://MyApp/Assets/#FontAwesome" Text="p" />
-                        -->
-                    </MenuItem.Icon>
-                </MenuItem>
-                <MenuItem x:Name="themesItem" Header="_Themes">
-                    <MenuItem.Icon>
-                        <!--TODO make this good
-                        <TextBlock FontFamily="avares://MyApp/Assets/#FontAwesome" Text="p" />
-                        -->
-                    </MenuItem.Icon>
+                <MenuItem x:Name="collectionItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="󰘹"/>
+                <MenuItem x:Name="wishlistItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="󱣠"/>
+                <MenuItem x:Name="themesItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="">
                     <MenuItem x:Name="dummyItem1" Header="dummy_1" ToggleType="Radio" GroupName="dummyGroup"/>
                     <MenuItem x:Name="dummyItem2" Header="dummy_2" ToggleType="Radio" GroupName="dummyGroup"/>
                     <MenuItem x:Name="dummyItem3" Header="dummy_3" ToggleType="Radio" GroupName="dummyGroup"/>
