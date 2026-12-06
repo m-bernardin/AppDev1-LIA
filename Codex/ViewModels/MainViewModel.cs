@@ -1,14 +1,23 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net.Http;
 using System.Threading.Tasks;
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Media.Imaging;
+using Codex.Views;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace Codex.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
+    [ObservableProperty]
+    protected ObservableObject _currentpage;
+    
     public static async Task<List<Button>> BuildBinders(){
         List<CardCollection> collections=new List<CardCollection>();
         List<Binder> binders=CollectionsDao.GetBinders();
@@ -43,5 +52,16 @@ public partial class MainViewModel : ViewModelBase
         var bytes = await client.GetByteArrayAsync(url);
         using var stream = new MemoryStream(bytes);
         source.Source=new Bitmap(stream);
+    }
+    [RelayCommand]
+    private void LoadCollection(/*int collectionId*/){
+        //Session.Get().CurrentCollectionId=collectionId;
+        Console.WriteLine("load collection clicked");
+        if (Application.Current.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop){
+            desktop.MainWindow = new CollectionWindow{
+                DataContext = new CollectionViewModel(),
+            };
+            desktop.MainWindow.Show();
+        }
     }
 }

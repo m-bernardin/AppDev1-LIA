@@ -14,6 +14,7 @@
         <vm:MainViewModel/>
     </Design.DataContext>
     <StackPanel x:Name="wrapper">
+        <Button Content="click me" Command="{Binding LoadCollectionCommand}"/>
         <DockPanel x:Name="headerPanel">
             <Label Content="Codex" x:Name="titleLbl" DockPanel.Dock="Left"/>
             <Menu DockPanel.Dock="Right" x:Name="navMenu">
