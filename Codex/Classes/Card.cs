@@ -40,5 +40,8 @@ public class Card
         LastKnownPrice=lastKnownPrice;
         FlavourText=flavourText;
     }
-
+    override public String ToString()
+    {
+        return Name;
+    }
 }

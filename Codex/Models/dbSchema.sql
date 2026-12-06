@@ -1,8 +1,12 @@
 CREATE TABLE Formats(
     formatId INTEGER,
+    name TEXT,
     deckSize INTEGER,
     enforceColourIdentity BOOLEAN,
     strictSize BOOLEAN,
+    premierCard BOOLEAN,
+    maxPremiers INTEGER,
+    minPremiers INTEGER,
 
     CONSTRAINT PK_Formats PRIMARY KEY(formatId AUTOINCREMENT),
     CONSTRAINT CH_deckSize_positive CHECK(deckSize>=0),
