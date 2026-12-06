@@ -15,7 +15,7 @@ public partial class App : Application
         Database.Initialize();
         Binder binder=CollectionsDao.GetBinders()[0];
         Console.WriteLine(binder.Name);
-        foreach(Card card in CardDao.GetCardsInCollection(binder.Id))
+        foreach(Card card in CardDao.getCardsFromCollectionByName(binder.Id,"Butler"))
         {
             Console.WriteLine(card.Name);
         }
