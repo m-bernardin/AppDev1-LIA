@@ -13,7 +13,7 @@ public partial class App : Application
     public override void Initialize()
     {
         Database.Initialize();
-        /*Console.WriteLine(ScryfallCall.SearchCards("frog"));*/
+        Console.WriteLine(ScryfallCall.SearchCards("frog"));
         AvaloniaXamlLoader.Load(this);
     }
 
