@@ -45,12 +45,6 @@ public partial class MainViewModel : ViewModelBase{
         }
         return boxes;
     }
-    private static async Task LoadImage(string url,Image source){
-        using var client = new HttpClient();
-        var bytes = await client.GetByteArrayAsync(url);
-        using var stream = new MemoryStream(bytes);
-        source.Source=new Bitmap(stream);
-    }
     [RelayCommand]
     private void LoadCollection(string collectionIdString){
         int collectionId=int.Parse(collectionIdString);

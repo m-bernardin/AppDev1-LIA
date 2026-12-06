@@ -20,6 +20,16 @@ public class Card
     public string CollectorCode{get;set;}
     public double LastKnownPrice{get;set;}
     public string FlavourText{get;set;}
+    public double PriceChange{
+        get{
+            return InitialPrice-LastKnownPrice;
+        }
+    }
+    public double PriceChangePercentage{
+        get{
+            return LastKnownPrice*100/InitialPrice;
+        }
+    }
     public Card(int id,int dateAdded,double initialPrice,string scryfallUUID,string name,string manaCost,string artUrl,string oracleText,int power,int toughness,
     string typeLine,string treatment,string setCode,string collectorCode,double lastKnownPrice,string flavourText)
     {
