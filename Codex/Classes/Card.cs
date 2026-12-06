@@ -30,8 +30,9 @@ public class Card
             return LastKnownPrice*100/InitialPrice;
         }
     }
+    public List<string> Bans{get;set;}
     public Card(int id,int dateAdded,double initialPrice,string scryfallUUID,string name,string manaCost,string artUrl,string oracleText,int power,int toughness,
-    string typeLine,string treatment,string setCode,string collectorCode,double lastKnownPrice,string flavourText)
+    string typeLine,string treatment,string setCode,string collectorCode,double lastKnownPrice,string flavourText,List<string> bans)
     {
         Id=id;
         DateAdded=dateAdded;
@@ -49,9 +50,10 @@ public class Card
         CollectorCode=collectorCode;
         LastKnownPrice=lastKnownPrice;
         FlavourText=flavourText;
+        Bans=bans;
     }
     override public String ToString()
     {
-        return Name;
+        return $"Card: {Id} {Name} ({ManaCost})\n{TypeLine}\n{OracleText}\nPower/Toughness: {Power}/{Toughness}\nSet: {SetCode} Collector Number: {CollectorCode}\nOriginal Price: ${InitialPrice}\nLast Known Price: ${LastKnownPrice}\nBans: {String.Join(", ",Bans)} artUrl: {ArtUrl}\n treatment: {Treatment}\nFlavour Text: {FlavourText}";
     }
 }

@@ -13,7 +13,12 @@ public partial class App : Application
     public override void Initialize()
     {
         Database.Initialize();
-        /*Console.WriteLine(ScryfallCall.SearchCards("frog"));*/
+        Binder binder=CollectionsDao.GetBinders()[0];
+        Console.WriteLine(binder.Name);
+        foreach(Card card in CardDao.GetCardsInCollection(binder.Id))
+        {
+            Console.WriteLine(card.Name);
+        }
         AvaloniaXamlLoader.Load(this);
     }
 
