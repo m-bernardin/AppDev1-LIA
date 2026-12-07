@@ -13,13 +13,13 @@ public partial class MainWindow : Window{
         LoadBinders();
         LoadDecks();
     }
-    private void LoadCollection(List<Button> collectionButtons){
-        foreach(Button collectionButton in collectionButtons)bindersPanel.Children.Add(collectionButton);
+    private void LoadCollection(List<Button> collectionButtons,Panel panel){
+        foreach(Button collectionButton in collectionButtons)panel.Children.Add(collectionButton);
     }
     private void LoadBinders(){
-        LoadCollection(vm.BuildBinders());
+        LoadCollection(vm.BuildBinders(),bindersPanel);
     }
     private void LoadDecks(){
-        LoadCollection(vm.BuildDecks());
+        LoadCollection(vm.BuildDecks(),decksPanel);
     }
 }
