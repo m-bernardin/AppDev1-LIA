@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Layout;
+using Avalonia.Media;
 using Codex.Views;
 using CommunityToolkit.Mvvm.Input;
 
@@ -31,13 +33,26 @@ public partial class MainViewModel : ViewModelBase{
         foreach(CardCollection collection in collections){
             if(collection.Id==1||collection.Id==2)continue;
             Button build=new Button(){
+                Width=300,
+                Height=400,
+                Margin=new Avalonia.Thickness(5),
+                Padding=new Avalonia.Thickness(4),
                 Command=LoadCollectionCommand,
  CommandParameter=collection.Id.ToString()
             };
             StackPanel content=new StackPanel();
-            Image image=new Image();
+            Image image=new Image()
+            {
+                Width=300,
+                Height=300,
+                HorizontalAlignment=HorizontalAlignment.Center
+            };
             AsyncImageLoader.ImageLoader.SetSource(image,collection.FaceImageURL);
-            TextBlock title=new TextBlock();
+            TextBlock title=new TextBlock()
+            {
+                TextAlignment=TextAlignment.Center,
+                TextWrapping=TextWrapping.Wrap
+            };
             title.Text=collection.Name;
             content.Children.Add(image);
             content.Children.Add(title);
@@ -98,14 +113,21 @@ public partial class MainViewModel : ViewModelBase{
         int collectionId=int.Parse(collectionIdString);
         Session.Get().CurrentCollectionId=collectionId;
         if (Application.Current.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop){
-            desktop.MainWindow = new CollectionWindow{
-                DataContext = new CollectionViewModel(),
-            };
+            desktop.MainWindow = new CollectionWindow();
             desktop.MainWindow.Show();
         }
     }
     [RelayCommand]
     private void MakeCollection((string type,string name) parameters){
-        Console.WriteLine("Made a collection of type "+parameters.type+" with name "+parameters.name);
+        string type=parameters.type;
+        string name=parameters.name;
+        if(type.Equals("deck")){
+            Deck newDeck=new Deck(0,name,"",null);
+            CollectionsDao.AddDeck(newDeck);
+        }
+        else if(type.Equals("binder")){
+            Binder newBinder=new Binder(0,name,"");
+            CollectionsDao.AddBinder(newBinder);
+        }
     }
 }

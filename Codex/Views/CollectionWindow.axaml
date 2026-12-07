@@ -15,9 +15,10 @@
     </Design.DataContext>
     <StackPanel>
         <Label x:Name="titleLabel" Content="collectionName"/>
+         <ScrollViewer>
         <WrapPanel x:Name="menuPanel">
-            <Button x:Name="addButton" Content="_Add Cards"/>
-            <TextBox x:Name="searchBox" TextAlignment="Center" PlaceholderText="t:book o:spell t:creature"/>
+            <Button x:Name="addButton" Content="_Add Cards" Click="ToggleAddMode"/>
+            <TextBox x:Name="searchBox" TextAlignment="Center" Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="t:book o:spell t:creature" LostFocus="FinishEnter" />
             <Button x:Name="infoButton">
                 <StackPanel Orientation="Horizontal">
                     <PathIcon Data=""/>
@@ -25,6 +26,8 @@
                 </StackPanel>
             </Button>
         </WrapPanel>
+        </ScrollViewer>
         <WrapPanel x:Name="cardsPanel"/>
     </StackPanel>
+    
 </Window>

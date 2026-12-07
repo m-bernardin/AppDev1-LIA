@@ -36,17 +36,20 @@ public class ScryfallCall
     private static Card ConvertCardFromJSON(string json)
     {
         ScryfallCard card=JsonSerializer.Deserialize<ScryfallCard>(json);
-            int toughness=card.Power!=null?int.Parse(card.Power):-1;
-            int power=card.Toughness!=null?int.Parse(card.Toughness):-1;
+            int toughness=card.Power!=null&&card.Power!="*"&&card.Power!="X"?int.Parse(card.Power):-1;
+            int power=card.Toughness!=null&&card.Toughness!="*"&&card.Toughness!="X"?int.Parse(card.Toughness):-1;
             if(card.Prices.USD==null)card.Prices.USD="0.0";
             if(card.ManaCost==null) card.ManaCost="";
             if(card.OracleText==null)card.OracleText="";
+            string pngUrl;
+            if(card.ImageUris==null)pngUrl="https://c1.scryfall.com/file/scryfall-cards/normal/front/0/0/00e7f3d5-9b8a-4f2e-8c6b-1a2e5d3f4e5f.png?1562890707";
+            else pngUrl=card.ImageUris.PNG;
             List<string> bans=new List<string>();
             if(card.Legalities.Modern.Equals("not_legal"))bans.Add("modern");
             if(card.Legalities.Commander.Equals("not_legal"))bans.Add("commander");
             if(card.Legalities.Standard.Equals("not_legal"))bans.Add("standard");
             if(card.Legalities.Pauper.Equals("not_legal"))bans.Add("pauper");
-            return new Card(0,0,Double.Parse(card.Prices.USD,CultureInfo.InvariantCulture),card.Id,card.Name,card.ManaCost,card.ImageUris.PNG,card.OracleText,power,toughness,
+            return new Card(0,0,Double.Parse(card.Prices.USD,CultureInfo.InvariantCulture),card.Id,card.Name,card.ManaCost,pngUrl,card.OracleText,power,toughness,
             card.TypeLine,"",card.SetCode,card.CollectorCode,Double.Parse(card.Prices.USD,CultureInfo.InvariantCulture),card.FlavorText,bans);
     }
     private static List<Card> ConvertFromJSON(string json)
@@ -55,16 +58,20 @@ public class ScryfallCall
         List<Card> cards=new List<Card>();
         foreach (ScryfallCard card in list.Data)
         {
-            int toughness=card.Power!=null?int.Parse(card.Power):-1;
-            int power=card.Toughness!=null?int.Parse(card.Toughness):-1;
+            int toughness=card.Power!=null&&card.Power!="*"&&card.Power!="X"?int.Parse(card.Power):-1;
+            int power=card.Toughness!=null&&card.Toughness!="*"&&card.Toughness!="X"?int.Parse(card.Toughness):-1;
+            if(card.Prices.USD==null)card.Prices.USD="0.0";
             if(card.ManaCost==null) card.ManaCost="";
             if(card.OracleText==null)card.OracleText="";
+            string pngUrl;
+            if(card.ImageUris==null)pngUrl="https://c1.scryfall.com/file/scryfall-cards/normal/front/0/0/00e7f3d5-9b8a-4f2e-8c6b-1a2e5d3f4e5f.png?1562890707";
+            else pngUrl=card.ImageUris.PNG;
             List<string> bans=new List<string>();
             if(card.Legalities.Modern.Equals("not_legal"))bans.Add("modern");
             if(card.Legalities.Commander.Equals("not_legal"))bans.Add("commander");
             if(card.Legalities.Standard.Equals("not_legal"))bans.Add("standard");
             if(card.Legalities.Pauper.Equals("not_legal"))bans.Add("pauper");
-            cards.Add(new Card(0,0,Double.Parse(card.Prices.USD,CultureInfo.InvariantCulture),card.Id,card.Name,card.ManaCost,card.ImageUris.PNG,card.OracleText,power,toughness,
+            cards.Add(new Card(0,0,Double.Parse(card.Prices.USD,CultureInfo.InvariantCulture),card.Id,card.Name,card.ManaCost,pngUrl,card.OracleText,power,toughness,
             card.TypeLine,"",card.SetCode,card.CollectorCode,Double.Parse(card.Prices.USD,CultureInfo.InvariantCulture),card.FlavorText,bans));
         }
         return cards;
