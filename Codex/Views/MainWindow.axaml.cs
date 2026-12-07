@@ -22,4 +22,10 @@ public partial class MainWindow : Window{
     private void LoadDecks(){
         LoadCollection(vm.BuildDecks(),decksPanel);
     }
+    private void Refresh(object sender, Avalonia.Interactivity.RoutedEventArgs e){
+        bindersPanel.Children.Clear();
+        decksPanel.Children.Clear();
+        LoadBinders();
+        LoadDecks();
+    }
 }
