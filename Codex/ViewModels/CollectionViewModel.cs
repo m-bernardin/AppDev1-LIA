@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -11,12 +10,20 @@ namespace Codex.ViewModels;
 
 public partial class CollectionViewModel : ViewModelBase{
     public bool AddMode{get;set;}
+    public LocalizationService Localization { get; } = new();
     [ObservableProperty]
     private string _searchText = string.Empty;
     [ObservableProperty]
     private string _importText = string.Empty;
     [ObservableProperty]
     private string _legality = string.Empty;
+    public string AddCardButtonText => Localization["Collection.addToggle"];
+    public string DateAddedLabel => Localization["Collection.dateAdded"];
+    public string SetFaceImageButtonText => Localization["Collection.setFaceImageButton"];
+    public string RemoveButtonText => Localization["Collection.removeButton"];
+    public string LegalDeckState => Localization["Collection.legalDeckState"];
+    public string IllegalDeckState => Localization["Collection.illegalDeckState"];
+    public string PremierToggleText => Localization["Collection.premierToggle"];
     public bool CanImportFiles => Session.Get().CurrentCollectionId == 1;
     public List<Button> BuildCards(List<Card> cards){
         List<Button> boxes=new List<Button>();
@@ -34,7 +41,7 @@ public partial class CollectionViewModel : ViewModelBase{
             {
                 Button addButton = new Button
                 {
-                    Content = "Add",
+                    Content = AddCardButtonText,
                     HorizontalAlignment = HorizontalAlignment.Center,
                     Margin = new Avalonia.Thickness(0, 5, 0, 0)
                 };
@@ -51,7 +58,7 @@ public partial class CollectionViewModel : ViewModelBase{
             {
                 Button removeButton = new Button
                 {
-                    Content = "Remove",
+                    Content = RemoveButtonText,
                     HorizontalAlignment = HorizontalAlignment.Center,
                     Margin = new Avalonia.Thickness(0, 5, 0, 0)
                 };
@@ -59,13 +66,13 @@ public partial class CollectionViewModel : ViewModelBase{
                 content.Children.Add(removeButton);
             }
             if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("DECK")){
-                Button premierButton=new Button{Content="Toggle Premier",HorizontalAlignment=HorizontalAlignment.Center,Margin=new Avalonia.Thickness(0,5,0,0)};
+                Button premierButton=new Button{Content=PremierToggleText,HorizontalAlignment=HorizontalAlignment.Center,Margin=new Avalonia.Thickness(0,5,0,0)};
                 premierButton.Click+=(_,_)=>CollectionsDao.TogglePremiereCard(Session.Get().CurrentCollectionId,card.Id);
                 content.Children.Add(premierButton);
             }
             if (Session.Get().CurrentCollectionId != 1)
             {
-                Button setFaceImageButton=new Button{Content="Set Face Image",HorizontalAlignment=HorizontalAlignment.Center,Margin=new Avalonia.Thickness(0,5,0,0)};
+                Button setFaceImageButton=new Button{Content=SetFaceImageButtonText,HorizontalAlignment=HorizontalAlignment.Center,Margin=new Avalonia.Thickness(0,5,0,0)};
             setFaceImageButton.Click += (_, _) =>
             {
                 if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("BINDER"))
@@ -96,7 +103,7 @@ public partial class CollectionViewModel : ViewModelBase{
         WrapPanel content=new WrapPanel();
         content.Orientation=Orientation.Vertical;
         TextBlock dateAddedBlock=new TextBlock();
-        dateAddedBlock.Text=$"Added: {card.DateAdded}";
+        dateAddedBlock.Text=$"{DateAddedLabel} {card.DateAdded}";
         WrapPanel pricePanel=new WrapPanel();
         TextBlock priceBlock=new TextBlock();
         priceBlock.Text=$"{card.LastKnownPrice:C}";
@@ -134,7 +141,7 @@ public partial class CollectionViewModel : ViewModelBase{
     {
         if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("DECK"))
         {
-            Legality=CollectionsDao.GetDeck(Session.Get().CurrentCollectionId).IsLegal()?"Legal":"Illegal";
+            Legality=CollectionsDao.GetDeck(Session.Get().CurrentCollectionId).IsLegal()?LegalDeckState:IllegalDeckState;
         }
         else
         {
