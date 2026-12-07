@@ -1,2 +1,56 @@
 <root>
+  <data name="Main.addBinderButton">
+    <value>Ajouter un Cartable</value>
+  </data>
+  <data name="Main.addDeckButton">
+    <value>Ajouter un Deck</value>
+  </data>
+  <data name="Main.decksLabel">
+    <value>Decks</value>
+  </data>
+  <data name="Main.binderLabel">
+    <value>Cartables</value>
+  </data>
+  <data name="Main.addPrompt">
+    <value>Entrer un nom:</value>
+  </data>
+  <data name="Main.addConfirm">
+    <value>Creer!</value>
+  </data>
+  <data name="Main.addPlaceholder">
+    <value>Nom Parfait!</value>
+  </data>
+  <data name="Main.addFormatPrompt">
+    <value>Choissisez un Format...</value>
+  </data>
+  <data name="Main.whiteTheme">
+    <value>Blanche</value>
+  </data>
+  <data name="Main.blueTheme">
+    <value>Bleue</value>
+  </data>
+  <data name="Main.blackTheme">
+    <value>Noire</value>
+  </data>
+  <data name="Main.redTheme">
+    <value>Rouge</value>
+  </data>
+  <data name="Main.greenTheme">
+    <value>Vert</value>
+  </data>
+  <data name="Main.langSwitchButton">
+    <value>Changer de Langue</value>
+  </data>
+  <data name="Main.themesButton">
+    <value>Channger de Theme</value>
+  </data>
+  <data name="Collection.addToggle">
+    <value>Ajouter des Cartes</value>
+  </data>
+  <data name="Collection.browseToggle">
+    <value>Regarder les Cartes</value>
+  </data>
+  <data name="Collection.dateAdded">
+    <value>Ajouter:</value>
+  </data>
 </root>

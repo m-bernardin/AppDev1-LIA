@@ -1,2 +1,56 @@
 <root>
+  <data name="Main.addBinderButton">
+    <value>Add Binder</value>
+  </data>
+  <data name="Main.addDeckButton">
+    <value>Add Deck</value>
+  </data>
+  <data name="Main.decksLabel">
+    <value>Decks</value>
+  </data>
+  <data name="Main.binderLabel">
+    <value>Binders</value>
+  </data>
+  <data name="Main.addPrompt">
+    <value>Enter a name:</value>
+  </data>
+  <data name="Main.addConfirm">
+    <value>Create!</value>
+  </data>
+  <data name="Main.addPlaceholder">
+    <value>Awesome Name!</value>
+  </data>
+  <data name="Main.addFormatPrompt">
+    <value>Select a format...</value>
+  </data>
+  <data name="Main.whiteTheme">
+    <value>White</value>
+  </data>
+  <data name="Main.blueTheme">
+    <value>Blue</value>
+  </data>
+  <data name="Main.blackTheme">
+    <value>Black</value>
+  </data>
+  <data name="Main.redTheme">
+    <value>Red</value>
+  </data>
+  <data name="Main.greenTheme">
+    <value>Green</value>
+  </data>
+  <data name="Main.langSwitchButton">
+    <value>Switch Language</value>
+  </data>
+  <data name="Main.themesButton">
+    <value>Switch Theme</value>
+  </data>
+  <data name="Collection.addToggle">
+    <value>Add Cards</value>
+  </data>
+  <data name="Collection.browseToggle">
+    <value>Browse Cards</value>
+  </data>
+  <data name="Collection.dateAdded">
+    <value>Added:</value>
+  </data>
 </root>
