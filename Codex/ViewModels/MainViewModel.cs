@@ -11,7 +11,7 @@ using CommunityToolkit.Mvvm.Input;
 namespace Codex.ViewModels;
 
 public partial class MainViewModel : ViewModelBase{
-    public string CollectionName{get;set;}
+    private Format Format{get;set;}
     public List<Button> BuildBinders(){
         List<CardCollection> collections=new List<CardCollection>();
         List<Binder> binders=CollectionsDao.GetBinders();
@@ -77,12 +77,14 @@ public partial class MainViewModel : ViewModelBase{
         content.Children.Add(nameLabel);
         content.Children.Add(nameBox);
         if(type.Equals("deck")){
-            AutoCompleteBox formatPicker=new AutoCompleteBox();
+            ComboBox formatPicker=new ComboBox();
             List<Format> formats=CollectionsDao.GetAllFormats();
-            List<String> formatStrings=new List<String>();
-            formats.ForEach(t=>formatStrings.Add(t.Name));
-            formatPicker.ItemsSource=formatStrings;
-            formatPicker.PlaceholderText="Enter format";
+            formatPicker.ItemsSource=formats;
+            formatPicker.PlaceholderText="Select format";
+            formatPicker.SelectionChanged+=(sender,args)=>{
+                Format=(Format)formatPicker.SelectedItem;
+            };
+            content.Children.Add(formatPicker);
         }
         addButtonContent.Text="Create!";
         addButton.Content=addButtonContent;
@@ -122,7 +124,7 @@ public partial class MainViewModel : ViewModelBase{
         string type=parameters.type;
         string name=parameters.name;
         if(type.Equals("deck")){
-            Deck newDeck=new Deck(0,name,"",null);
+            Deck newDeck=new Deck(0,name,"",Format);
             CollectionsDao.AddDeck(newDeck);
         }
         else if(type.Equals("binder")){
