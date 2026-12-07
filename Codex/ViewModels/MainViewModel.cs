@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Layout;
-using Avalonia.Media;
 using Codex.Views;
 using CommunityToolkit.Mvvm.Input;
+using System.Globalization;
 
 namespace Codex.ViewModels;
 
 public partial class MainViewModel : ViewModelBase{
+    public LocalizationService Localization { get; } = new();
     private Format Format{get;set;}
     public List<Button> BuildBinders(){
         List<CardCollection> collections=new List<CardCollection>();
@@ -98,6 +98,7 @@ public partial class MainViewModel : ViewModelBase{
         titleBlock.Text=title;
         content.Children.Add(titleBlock);
         addButton.Content=content;
+        addButton.Classes.Add("collectionBox");
         return addButton;
     }
     [RelayCommand]
@@ -121,5 +122,20 @@ public partial class MainViewModel : ViewModelBase{
             Binder newBinder=new Binder(0,name,"");
             CollectionsDao.AddBinder(newBinder);
         }
+    }
+    [RelayCommand]
+    private void EnableEn(){
+        SwitchLang(new CultureInfo("en"));
+    }
+    [RelayCommand]
+    private void EnableFr(){
+        SwitchLang(new CultureInfo("fr"));
+    }
+    [RelayCommand]
+    private void EnableEs(){
+        SwitchLang(new CultureInfo("es"));
+    }
+    private void SwitchLang(CultureInfo culture){
+        Localization.SwitchCulture(culture);
     }
 }

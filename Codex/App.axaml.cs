@@ -1,11 +1,9 @@
 using System;
-using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Codex.ViewModels;
 using Codex.Views;
-using Microsoft.VisualBasic;
 namespace Codex;
 
 public partial class App : Application{

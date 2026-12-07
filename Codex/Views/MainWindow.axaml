@@ -4,6 +4,7 @@
         xmlns:vm="using:Codex.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:lang="using:Codex.Lang"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Codex.Views.MainWindow"
         x:DataType="vm:MainViewModel"
@@ -44,20 +45,19 @@
             <Menu DockPanel.Dock="Right" x:Name="navMenu">
                 <MenuItem x:Name="collectionItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="󰘹" Command="{Binding LoadCollectionCommand}" CommandParameter="1"/>
                 <MenuItem x:Name="wishlistItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="󱣠" Command="{Binding LoadCollectionCommand}" CommandParameter="2"/>
-                <MenuItem x:Name="themesItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="">
-                    <MenuItem x:Name="dummyItem1" Header="dummy_1" ToggleType="Radio" GroupName="dummyGroup"/>
-                    <MenuItem x:Name="dummyItem2" Header="dummy_2" ToggleType="Radio" GroupName="dummyGroup"/>
-                    <MenuItem x:Name="dummyItem3" Header="dummy_3" ToggleType="Radio" GroupName="dummyGroup"/>
-                    <MenuItem x:Name="dummyItem4" Header="dummy_4" ToggleType="Radio" GroupName="dummyGroup">
-                        <MenuItem x:Name="subdummyItem1" Header="subdummy_1" ToggleType="Radio" GroupName="dummyGroup"/>
+                <MenuItem x:Name="refreshItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="" Click="Refresh"/>
+                <MenuItem x:Name="settingsItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="">
+                    <MenuItem x:Name="langItem" Header="󰗊">
+                        <MenuItem x:Name="enItem" ToggleType="Radio" GroupName="lang" Header="English" IsChecked="{Binding EnableEn}"/>
+                        <MenuItem x:Name="frItem" ToggleType="Radio" GroupName="lang" Header="Français" IsChecked="{Binding EnableFr}"/>
+                        <MenuItem x:Name="esItem" ToggleType="Radio" GroupName="lang" Header="Español" IsChecked="{Binding EnableEs}"/>
                     </MenuItem>
                 </MenuItem>
             </Menu>
-            <Button x:Name="refreshButton" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Content="refresh" Click="Refresh" />
         </DockPanel>
-        <TextBlock Text="Binders" Classes="title"/>
+        <TextBlock Text="{Binding Localization[Main.binderLabel]}" Classes="title"/>
         <WrapPanel x:Name="bindersPanel"/>
-        <TextBlock Text="Decks" Classes="title"/>
+        <TextBlock Text="{Binding Localization[Main.decksLabel]}" Classes="title"/>
         <WrapPanel x:Name="decksPanel"/>
     </StackPanel>
 </Window>
