@@ -1,0 +1,18 @@
+# TODO
+- [ ] i18n/l10n
+    - [ ] Main.addBinderButton
+    - [ ] Main.addDeckButton
+    - [ ] Main.decksLabel
+    - [ ] Main.binderLabel
+    - [ ] Main.addPrompt
+    - [ ] Main.addConfirm
+    - [ ] Main.addPlaceholder
+    - [ ] Main.addFormatPrompt
+    - [ ] Main.{themeNames}
+    - [ ] Main.langSwitchButton
+    - [ ] Main.themesButton
+    - [ ] Collection.addToggle
+    - [ ] Collection.browseToggle
+    - [ ] Collection.dateAdded
+- [ ] Scryfall Syntax search through catalogue
+- [ ] addmode toggling on Collection
