@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection.Metadata;
-using System.Runtime.InteropServices;
 using Microsoft.Data.Sqlite;
 
 public class CardDao

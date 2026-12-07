@@ -2,8 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Security.Cryptography.X509Certificates;
 
-public class Card
-{
+public class Card{
     public int Id{get;set;}
     public int DateAdded{get;set;}
     public double InitialPrice{get;set;}
@@ -33,8 +32,7 @@ public class Card
     public List<Colours> ColourIdentity{get;set;} 
     public List<string> Bans{get;set;}
     public Card(int id,int dateAdded,double initialPrice,string scryfallUUID,string name,string manaCost,string artUrl,string oracleText,int power,int toughness,
-    string typeLine,string treatment,string setCode,string collectorCode,double lastKnownPrice,string flavourText,List<string> bans)
-    {
+    string typeLine,string treatment,string setCode,string collectorCode,double lastKnownPrice,string flavourText,List<string> bans){
         Id=id;
         DateAdded=dateAdded;
         InitialPrice=initialPrice;
@@ -54,8 +52,7 @@ public class Card
         Bans=bans;
         ColourIdentity=findColours();
     }
-    private List<Colours>findColours()
-    {
+    private List<Colours>findColours(){
         List<Colours> colours=new List<Colours>();
         if(ManaCost.Contains("{G}")||OracleText.Contains("{G}"))colours.Add(Colours.GREEN);
         if(ManaCost.Contains("{R}")||OracleText.Contains("{R}"))colours.Add(Colours.RED);
@@ -64,8 +61,7 @@ public class Card
         if(ManaCost.Contains("{W}")||OracleText.Contains("{W}"))colours.Add(Colours.WHITE);
         return colours;
     }
-    override public string ToString()
-    {
+    override public string ToString(){
         return $"Card: {Id} {Name} ({ManaCost})\n{TypeLine}\n{OracleText}\nPower/Toughness: {Power}/{Toughness}\nSet: {SetCode} Collector Number: {CollectorCode}\nOriginal Price: ${InitialPrice}\nLast Known Price: ${LastKnownPrice}\nBans: {String.Join(", ",Bans)} artUrl: {ArtUrl}\n treatment: {Treatment}\nFlavour Text: {FlavourText}";
     }
 }

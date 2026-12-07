@@ -1,5 +1,4 @@
-public enum Colours
-{
+public enum Colours{
     RED,
     GREEN,
     WHITE,

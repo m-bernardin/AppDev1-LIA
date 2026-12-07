@@ -1,7 +1,6 @@
 using System;
 
-public class Format
-{
+public class Format{
     public int Id{get;set;}
     public string Name{get;set;}
     public int DeckSize{get;set;}
@@ -10,8 +9,7 @@ public class Format
     public bool PremierCard{get;set;}
     public int MaxPremiers{get;set;}
     public int MinPremiers{get;set;}
-    public Format(int id,string name,int size,bool enforceColourIdentity,bool strictSize,bool premierCard,int maxPremiers,int minPremiers)
-    {
+    public Format(int id,string name,int size,bool enforceColourIdentity,bool strictSize,bool premierCard,int maxPremiers,int minPremiers){
         Id=id;
         Name=name;
         DeckSize=size;
