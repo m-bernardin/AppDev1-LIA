@@ -51,12 +51,14 @@
                 <MenuItem x:Name="wishlistItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="󱣠" Command="{Binding LoadCollectionCommand}" CommandParameter="2"/>
                 <MenuItem x:Name="refreshItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="" Click="Refresh"/>
                 <MenuItem x:Name="settingsItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="">
+                
                     <MenuItem x:Name="langItem" Header="󰗊">
                         <MenuItem x:Name="enItem" ToggleType="Radio" GroupName="lang" Header="English" Command="{Binding EnableEnCommand}"/>
                         <MenuItem x:Name="frItem" ToggleType="Radio" GroupName="lang" Header="Français" Command="{Binding EnableFrCommand}"/>
                         <MenuItem x:Name="esItem" ToggleType="Radio" GroupName="lang" Header="Español" Command="{Binding EnableEsCommand}"/>
                     </MenuItem>
                 </MenuItem>
+                <MenuItem x:Name="priceUpdateItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="" Click="UpdatePrices"/>
             </Menu>
         </DockPanel>
         <TextBlock Text="{Binding BinderLabel}" Classes="title"/>

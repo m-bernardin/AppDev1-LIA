@@ -27,7 +27,7 @@ public class Card
     }
     public double PriceChangePercentage{
         get{
-            return LastKnownPrice*100/InitialPrice;
+            return LastKnownPrice/InitialPrice;
         }
     }
     public List<Colours> ColourIdentity{get;set;} 

@@ -28,4 +28,7 @@ public partial class MainWindow : Window{
         LoadBinders();
         LoadDecks();
     }
+    private void UpdatePrices(object sender, Avalonia.Interactivity.RoutedEventArgs e){
+        UpdatePrice.UpdateCardPrices();
+    }
 }

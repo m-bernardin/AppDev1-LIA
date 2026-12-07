@@ -43,7 +43,7 @@ public partial class CollectionViewModel : ViewModelBase{
                     Margin = new Avalonia.Thickness(0, 5, 0, 0)
                 };
                 addButton.Click += (_, _) =>{
-                    if(Session.Get().CurrentCollectionId==1){
+                    if(Session.Get().CurrentCollectionId==1||Session.Get().CurrentCollectionId==2){
                         CardDao.AddCard(card);
                         Card toAdd=CardDao.GetFirstCardWithName(card.Name);
                         CollectionsDao.AddCardToCollection(toAdd.Id, Session.Get().CurrentCollectionId,false);
