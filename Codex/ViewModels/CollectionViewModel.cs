@@ -120,7 +120,7 @@ public partial class CollectionViewModel : ViewModelBase{
         else
         {
             if(SearchText==null||SearchText=="")return new List<Card>();
-            else if (Session.Get().CurrentCollectionId == 1)
+            else if (Session.Get().CurrentCollectionId == 1||Session.Get().CurrentCollectionId == 2)
             {
                 return ScryfallCall.SearchCards(SearchText);
             }
