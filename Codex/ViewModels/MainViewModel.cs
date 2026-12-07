@@ -33,26 +33,16 @@ public partial class MainViewModel : ViewModelBase{
         foreach(CardCollection collection in collections){
             if(collection.Id==1||collection.Id==2)continue;
             Button build=new Button(){
-                Width=300,
-                Height=400,
-                Margin=new Avalonia.Thickness(5),
-                Padding=new Avalonia.Thickness(4),
                 Command=LoadCollectionCommand,
- CommandParameter=collection.Id.ToString()
+                CommandParameter=collection.Id.ToString()
             };
+            build.Classes.Add("collectionBox");
             StackPanel content=new StackPanel();
-            Image image=new Image()
-            {
-                Width=300,
-                Height=300,
-                HorizontalAlignment=HorizontalAlignment.Center
-            };
+            Image image=new Image();
+            image.Classes.Add("coverImage");
             AsyncImageLoader.ImageLoader.SetSource(image,collection.FaceImageURL);
-            TextBlock title=new TextBlock()
-            {
-                TextAlignment=TextAlignment.Center,
-                TextWrapping=TextWrapping.Wrap
-            };
+            TextBlock title=new TextBlock();
+            title.Classes.Add("deckTitle");
             title.Text=collection.Name;
             content.Children.Add(image);
             content.Children.Add(title);

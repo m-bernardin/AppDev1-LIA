@@ -13,11 +13,35 @@
     <Design.DataContext>
         <vm:MainViewModel/>
     </Design.DataContext>
+    <Window.Styles>
+        <Style Selector="Image.coverImage">
+            <Setter Property="Width" Value="300"/>
+            <Setter Property="Height" Value="300"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.collectionBox">
+            <Setter Property="Width" Value="300"/>
+            <Setter Property="Height" Value="350"/>
+            <Setter Property="Margin" Value="5"/> 
+            <Setter Property="Padding" Value="5"/> 
+        </Style>
+        <Style Selector="TextBlock.deckTitle">
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style Selector="TextBlock">
+            <Setter Property="FontFamily" Value="avares://Assets/Quattrocento/Quattrocento"/>
+        </Style>
+        <Style Selector="TextBlock.title">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="35"/>
+        </Style>
+    </Window.Styles>
     <StackPanel x:Name="wrapper">
         <DockPanel x:Name="headerPanel">
-            <Label Content="Codex" x:Name="titleLbl" DockPanel.Dock="Left"/>
+            <TextBlock Text="Codex" DockPanel.Dock="Left" x:Name="titleBlock" Classes="title"/>
             <Menu DockPanel.Dock="Right" x:Name="navMenu">
-                <!--TODO add onclicks to buttons-->
                 <MenuItem x:Name="collectionItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="󰘹" Command="{Binding LoadCollectionCommand}" CommandParameter="1"/>
                 <MenuItem x:Name="wishlistItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="󱣠" Command="{Binding LoadCollectionCommand}" CommandParameter="2"/>
                 <MenuItem x:Name="themesItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="">
@@ -30,9 +54,9 @@
                 </MenuItem>
             </Menu>
         </DockPanel>
-        <Label Content="_Binders" Target="bindersPanel"/>
+        <TextBlock Text="Binders" Classes="title"/>
         <WrapPanel x:Name="bindersPanel"/>
-        <Label Content="_Decks" Target="decksPanel"/>
+        <TextBlock Text="Decks" Classes="title"/>
         <WrapPanel x:Name="decksPanel"/>
     </StackPanel>
 </Window>
