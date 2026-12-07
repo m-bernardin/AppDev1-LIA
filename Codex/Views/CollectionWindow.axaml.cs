@@ -12,6 +12,7 @@ public partial class CollectionWindow : Window{
         InitializeComponent();
         vm=new CollectionViewModel();
         this.DataContext=vm;
+        vm.AddMode=false;
         InitializeCards();
     }
     private void InitializeCards(){
@@ -19,5 +20,15 @@ public partial class CollectionWindow : Window{
     }
     private void LoadCards(List<Card> cards){
         foreach(Button cardBox in vm.BuildCards(cards))cardsPanel.Children.Add(cardBox);
+    }
+    private void ToggleAddMode(object sender, Avalonia.Interactivity.RoutedEventArgs e){
+        vm.ToggleAddMode();
+        cardsPanel.Children.Clear();
+        LoadCards(vm.GetCards());
+    }
+    private void FinishEnter(object sender, Avalonia.Interactivity.RoutedEventArgs e){
+        cardsPanel.Children.Clear();
+        Console.WriteLine(vm.GetCards().Count);
+        LoadCards(vm.GetCards());
     }
 }
