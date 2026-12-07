@@ -13,9 +13,9 @@
     <Design.DataContext>
         <vm:MainViewModel/>
     </Design.DataContext>
+    <ScrollViewer>
     <StackPanel>
         <Label x:Name="titleLabel" Content="collectionName"/>
-         <ScrollViewer>
         <WrapPanel x:Name="menuPanel">
             <Button x:Name="addButton" Content="_Add Cards" Click="ToggleAddMode"/>
             <TextBox x:Name="searchBox" TextAlignment="Center" Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="t:book o:spell t:creature" LostFocus="FinishEnter" />
@@ -25,9 +25,9 @@
                     <TextBlock Text="Info" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
+            <Label x:Name="legalityLabel" Content="{Binding Legality}"/>
         </WrapPanel>
-        </ScrollViewer>
         <WrapPanel x:Name="cardsPanel"/>
     </StackPanel>
-    
+    </ScrollViewer>
 </Window>

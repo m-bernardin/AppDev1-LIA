@@ -13,6 +13,7 @@ public partial class CollectionWindow : Window{
         vm=new CollectionViewModel();
         this.DataContext=vm;
         vm.AddMode=false;
+        this.titleLabel.Content=CollectionsDao.GetCollectionName(Session.Get().CurrentCollectionId);
         InitializeCards();
     }
     private void InitializeCards(){

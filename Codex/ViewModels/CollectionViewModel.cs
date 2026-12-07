@@ -13,10 +13,11 @@ public partial class CollectionViewModel : ViewModelBase{
     public bool AddMode{get;set;}
     [ObservableProperty]
     private string _searchText = string.Empty;
+    public String Legality{get;set;}
     public List<Button> BuildCards(List<Card> cards){
         List<Button> boxes=new List<Button>();
         foreach(Card card in cards){
-            Button build=new Button{Width=150,Height=210,Margin=new Avalonia.Thickness(5),Padding=new Avalonia.Thickness(4)};
+            Button build=new Button{Width=200,Height=270,Margin=new Avalonia.Thickness(5),Padding=new Avalonia.Thickness(4)};
             StackPanel content=new StackPanel();
             Image image=new Image{Width=150,Height=150,HorizontalAlignment=HorizontalAlignment.Center};
             // TODO add check for connectivity
@@ -42,6 +43,41 @@ public partial class CollectionViewModel : ViewModelBase{
                     else CollectionsDao.AddCardToCollection(card.Id, Session.Get().CurrentCollectionId,false);};
                 content.Children.Add(addButton);
             }
+            else
+            {
+                Button removeButton = new Button
+                {
+                    Content = "Remove",
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    Margin = new Avalonia.Thickness(0, 5, 0, 0)
+                };
+                removeButton.Click += (_, _) => CollectionsDao.RemoveCardFromCollection(card.Id, Session.Get().CurrentCollectionId);
+                content.Children.Add(removeButton);
+            }
+            if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("DECK")){
+                Button premierButton=new Button{Content="Toggle Premier",HorizontalAlignment=HorizontalAlignment.Center,Margin=new Avalonia.Thickness(0,5,0,0)};
+                premierButton.Click+=(_,_)=>CollectionsDao.TogglePremiereCard(Session.Get().CurrentCollectionId,card.Id);
+                content.Children.Add(premierButton);
+            }
+            Button setFaceImageButton=new Button{Content="Set Face Image",HorizontalAlignment=HorizontalAlignment.Center,Margin=new Avalonia.Thickness(0,5,0,0)};
+            setFaceImageButton.Click += (_, _) =>
+            {
+                if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("BINDER"))
+                {
+                    Binder binder=CollectionsDao.GetBinder(Session.Get().CurrentCollectionId);
+                    binder.FaceImageURL=card.ArtUrl;
+                    CollectionsDao.UpdateBinder(binder);
+
+            }
+            else if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("DECK"))
+            {
+                Deck deck=CollectionsDao.GetDeck(Session.Get().CurrentCollectionId);
+                deck.FaceImageURL=card.ArtUrl;
+                CollectionsDao.UpdateDeck(deck);
+            }
+            };
+            content.Children.Add(setFaceImageButton);
+            if(Session.Get().CurrentCollectionId==1)build.Flyout=BuildFlyout(card);
             build.Content=content;
             build.Flyout=BuildFlyout(card);
             boxes.Add(build);
@@ -85,6 +121,17 @@ public partial class CollectionViewModel : ViewModelBase{
             {
                 return QueryInterpreter.Search(1,SearchText);
             }
+        }
+    }
+    public void SetLegality()
+    {
+        if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("DECK"))
+        {
+            Legality=CollectionsDao.GetDeck(Session.Get().CurrentCollectionId).IsLegal()?"Legal":"Illegal";
+        }
+        else
+        {
+            Legality="";
         }
     }
     public void ToggleAddMode(){

@@ -157,7 +157,7 @@ public class CollectionsDao {
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var add=connection.CreateCommand();
-            add.CommandText="DELETE CardLinks WHERE cardId=$cardId AND collectionId=$collectionId;";
+            add.CommandText="DELETE FROM CardLinks WHERE cardId=$cardId AND collectionId=$collectionId;";
             add.Parameters.AddWithValue("$cardId",cardId);
             add.Parameters.AddWithValue("$collectionId",collectionId);
             add.ExecuteNonQuery();
@@ -215,5 +215,85 @@ public class CollectionsDao {
             if(reader.GetInt32(0)>0)return true;
         }
         return false;
+    }
+    public static string GetCollectionName(int collectionId)
+    {
+        using var connection= new SqliteConnection(Database.GetDBSource());
+        connection.Open();
+        using var get=connection.CreateCommand();
+        get.CommandText="SELECT name FROM Collections WHERE collectionId=$collectionId;";
+        get.Parameters.AddWithValue("$collectionId",collectionId);
+        using var reader=get.ExecuteReader();
+        while (reader.Read())
+        {
+            return reader.GetString(0);
+        }
+        return "";
+    }
+    public static string GetCollectionType(int collectionId)
+    {
+        using var connection= new SqliteConnection(Database.GetDBSource());
+        connection.Open();
+        using var get=connection.CreateCommand();
+        get.CommandText="SELECT type FROM Collections WHERE collectionId=$collectionId;";
+        get.Parameters.AddWithValue("$collectionId",collectionId);
+        using var reader=get.ExecuteReader();
+        while (reader.Read())
+        {
+            return reader.GetString(0);
+        }
+        return "";
+    }
+    public static Deck GetDeck(int deckId)
+    {
+        using var connection= new SqliteConnection(Database.GetDBSource());
+        connection.Open();
+        using var get=connection.CreateCommand();
+        get.CommandText="SELECT * FROM Collections WHERE collectionId=$deckId;";
+        get.Parameters.AddWithValue("$deckId",deckId);
+        using var reader=get.ExecuteReader();
+        while (reader.Read())
+        {
+            using var getFormat=connection.CreateCommand();
+            getFormat.CommandText="SELECT * FROM Formats WHERE formatId=$formatId;";
+            getFormat.Parameters.AddWithValue("$formatId",reader.GetInt32(1));
+            using var reader2=getFormat.ExecuteReader();
+            reader2.Read();
+            Format format=new Format(reader2.GetInt32(0),reader2.GetString(1),reader2.GetInt32(2),reader2.GetBoolean(3),reader2.GetBoolean(4),reader2.GetBoolean(5),reader2.GetInt32(6),reader2.GetInt32(7));
+            return new Deck(reader.GetInt32(0),reader.GetString(2),reader.GetString(4),format);
+        }
+        return null;
+    }
+    public static void TogglePremiereCard(int collectionId,int cardId)
+    {
+        using var connection= new SqliteConnection(Database.GetDBSource());
+        connection.Open();
+        using var get=connection.CreateCommand();
+        get.CommandText="SELECT premier FROM CardLinks WHERE collectionId=$collectionId AND cardId=$cardId;";
+        get.Parameters.AddWithValue("$collectionId",collectionId);
+        get.Parameters.AddWithValue("$cardId",cardId);
+        using var reader=get.ExecuteReader();
+        reader.Read();
+        bool premier=reader.GetBoolean(0);
+        using var update=connection.CreateCommand();
+        update.CommandText="UPDATE CardLinks SET premier=$premier WHERE collectionId=$collectionId AND cardId=$cardId;";
+        update.Parameters.AddWithValue("$collectionId",collectionId);
+        update.Parameters.AddWithValue("$cardId",cardId);
+        update.Parameters.AddWithValue("$premier",!premier);
+        update.ExecuteNonQuery();
+    }
+    public static Binder GetBinder(int binderId)
+    {
+        using var connection= new SqliteConnection(Database.GetDBSource());
+        connection.Open();
+        using var get=connection.CreateCommand();
+        get.CommandText="SELECT * FROM Collections WHERE collectionId=$binderId;";
+        get.Parameters.AddWithValue("$binderId",binderId);
+        using var reader=get.ExecuteReader();
+        while (reader.Read())
+        {
+            return new Binder(reader.GetInt32(0),reader.GetString(2),reader.GetString(4));
+        }
+        return null;
     }
 }
