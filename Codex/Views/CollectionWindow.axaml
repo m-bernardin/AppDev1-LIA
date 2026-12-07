@@ -25,12 +25,6 @@
                 </StackPanel>
             </Button>
         </WrapPanel>
-        <WrapPanel x:Name="cardsPanel">
-            <Rectangle Fill="Navy" Width="80" Height="80" />
-            <Rectangle Fill="Yellow" Width="80" Height="80" />
-            <Rectangle Fill="Green" Width="80" Height="80" />
-            <Rectangle Fill="Red" Width="80" Height="80" />
-            <Rectangle Fill="Purple" Width="80" Height="80" />
-        </WrapPanel>
+        <WrapPanel x:Name="cardsPanel"/>
     </StackPanel>
 </Window>

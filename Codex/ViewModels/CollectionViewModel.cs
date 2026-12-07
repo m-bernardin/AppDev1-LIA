@@ -43,4 +43,7 @@ public partial class CollectionViewModel : ViewModelBase{
         build.Content=content;
         return build;
     }
+    public List<Card> GetCards(){
+        return CardDao.GetCardsInCollection(Session.Get().CurrentCollectionId);
+    }
 }
