@@ -1,40 +1,41 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Net.Http;
-using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Media.Imaging;
 using Codex.Views;
 using CommunityToolkit.Mvvm.Input;
 
 namespace Codex.ViewModels;
 
 public partial class MainViewModel : ViewModelBase{
+    public string CollectionName{get;set;}
     public List<Button> BuildBinders(){
         List<CardCollection> collections=new List<CardCollection>();
         List<Binder> binders=CollectionsDao.GetBinders();
         foreach(Binder binder in binders)collections.Add(binder);
-        return BuildCollection(collections);
+        List<Button> buttons=BuildCollection(collections);
+        buttons.Add(BuildAddButton("deck","Add Binder"));
+        return buttons;
     }
     public List<Button> BuildDecks(){
         List<CardCollection> collections=new List<CardCollection>();
         List<Deck> decks=CollectionsDao.GetDecks();
         foreach(Deck deck in decks)collections.Add(deck);
-        return BuildCollection(collections);
+        List<Button> buttons=BuildCollection(collections);
+        buttons.Add(BuildAddButton("deck","Add Deck"));
+        return buttons;
     }
     public List<Button> BuildCollection(List<CardCollection> collections){
         List<Button> boxes=new List<Button>();
         foreach(CardCollection collection in collections){
+            if(collection.Id==1||collection.Id==2)continue;
             Button build=new Button(){
                 Command=LoadCollectionCommand,
                 CommandParameter=collection.Id.ToString()
             };
             StackPanel content=new StackPanel();
             Image image=new Image();
-            // TODO add check for connectivity
             LoadImage(collection.FaceImageURL,image);
             TextBlock title=new TextBlock();
             title.Text=collection.Name;
@@ -44,6 +45,48 @@ public partial class MainViewModel : ViewModelBase{
             boxes.Add(build);
         }
         return boxes;
+    }
+    private Flyout BuildAddFlyout(string type){
+        Flyout addFlyout=new Flyout();
+        StackPanel content=new StackPanel();
+        Label nameLabel=new Label();
+        TextBlock nameLabelContent=new TextBlock();
+        TextBox nameBox=new TextBox();
+        Button addButton=new Button();
+        TextBlock addButtonContent=new TextBlock();
+        nameBox.PlaceholderText="Awesome name!";
+        nameBox.Text="";
+        nameLabelContent.Text="Enter a name:";
+        nameLabel.Content=nameLabelContent;
+        nameLabel.Target=nameBox;
+        content.Children.Add(nameLabel);
+        content.Children.Add(nameBox);
+        if(type.Equals("deck")){
+            // TODO make it accept formats
+        }
+        addButtonContent.Text="Create!";
+        addButton.Content=addButtonContent;
+        addButton.Click+=(sender, args) =>{
+            if(nameBox.Text!=""){
+                MakeCollectionCommand.Execute((type,nameBox.Text));
+                nameBox.Text="";
+            }
+            else Console.WriteLine("empty value...");
+        };
+        content.Children.Add(addButton);
+        addFlyout.Content=content;
+        return addFlyout;
+    }
+    private Button BuildAddButton(string type,string title){
+        Button addButton=new Button();
+        Flyout addFlyout=BuildAddFlyout("deck");
+        addButton.Flyout=addFlyout;
+        StackPanel content=new StackPanel();
+        TextBlock titleBlock=new TextBlock();
+        titleBlock.Text=title;
+        content.Children.Add(titleBlock);
+        addButton.Content=content;
+        return addButton;
     }
     [RelayCommand]
     private void LoadCollection(string collectionIdString){
@@ -56,5 +99,9 @@ public partial class MainViewModel : ViewModelBase{
             };
             desktop.MainWindow.Show();
         }
+    }
+    [RelayCommand]
+    private void MakeCollection((string type,string name) parameters){
+        Console.WriteLine("Made a collection of type "+parameters.type+" with name "+parameters.name);
     }
 }
