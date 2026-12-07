@@ -48,16 +48,16 @@
                 <MenuItem x:Name="refreshItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="" Click="Refresh"/>
                 <MenuItem x:Name="settingsItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="">
                     <MenuItem x:Name="langItem" Header="󰗊">
-                        <MenuItem x:Name="enItem" ToggleType="Radio" GroupName="lang" Header="English" IsChecked="{Binding EnableEn}"/>
-                        <MenuItem x:Name="frItem" ToggleType="Radio" GroupName="lang" Header="Français" IsChecked="{Binding EnableFr}"/>
-                        <MenuItem x:Name="esItem" ToggleType="Radio" GroupName="lang" Header="Español" IsChecked="{Binding EnableEs}"/>
+                        <MenuItem x:Name="enItem" ToggleType="Radio" GroupName="lang" Header="English" Command="{Binding EnableEnCommand}"/>
+                        <MenuItem x:Name="frItem" ToggleType="Radio" GroupName="lang" Header="Français" Command="{Binding EnableFrCommand}"/>
+                        <MenuItem x:Name="esItem" ToggleType="Radio" GroupName="lang" Header="Español" Command="{Binding EnableEsCommand}"/>
                     </MenuItem>
                 </MenuItem>
             </Menu>
         </DockPanel>
-        <TextBlock Text="{Binding Localization[Main.binderLabel]}" Classes="title"/>
+        <TextBlock Text="{Binding BinderLabel}" Classes="title"/>
         <WrapPanel x:Name="bindersPanel"/>
-        <TextBlock Text="{Binding Localization[Main.decksLabel]}" Classes="title"/>
+        <TextBlock Text="{Binding DecksLabel}" Classes="title"/>
         <WrapPanel x:Name="decksPanel"/>
     </StackPanel>
 </Window>

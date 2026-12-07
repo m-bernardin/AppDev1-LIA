@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Data;
 using Codex.Views;
 using CommunityToolkit.Mvvm.Input;
 using System.Globalization;
@@ -12,12 +13,22 @@ namespace Codex.ViewModels;
 public partial class MainViewModel : ViewModelBase{
     public LocalizationService Localization { get; } = new();
     private Format Format{get;set;}
+    public string BinderLabel => Localization["Main.binderLabel"];
+    public string DecksLabel => Localization["Main.decksLabel"];
+    public string AddBinderButtonLabel => Localization["Main.addBinderButton"];
+    public string AddDeckButtonLabel => Localization["Main.addDeckButton"];
+    public string AddCollectionLabel => Localization["Main.addCollectionButton"];
+    public string NamePromptLabel => Localization["Main.addPrompt"];
+    public string AddFormatPromptLabel => Localization["Main.addFormatPrompt"];
+    public string AddConfirmLabel => Localization["Main.addConfirm"];
+    public string PlaceholderLabel => Localization["Main.addPlaceholder"];
+
     public List<Button> BuildBinders(){
         List<CardCollection> collections=new List<CardCollection>();
         List<Binder> binders=CollectionsDao.GetBinders();
         foreach(Binder binder in binders)collections.Add(binder);
         List<Button> buttons=BuildCollection(collections);
-        buttons.Add(BuildAddButton("deck","Add Binder"));
+        buttons.Add(BuildAddButton("binder",nameof(AddBinderButtonLabel)));
         return buttons;
     }
     public List<Button> BuildDecks(){
@@ -25,7 +36,7 @@ public partial class MainViewModel : ViewModelBase{
         List<Deck> decks=CollectionsDao.GetDecks();
         foreach(Deck deck in decks)collections.Add(deck);
         List<Button> buttons=BuildCollection(collections);
-        buttons.Add(BuildAddButton("deck","Add Deck"));
+        buttons.Add(BuildAddButton("deck",nameof(AddDeckButtonLabel)));
         return buttons;
     }
     public List<Button> BuildCollection(List<CardCollection> collections){
@@ -59,9 +70,9 @@ public partial class MainViewModel : ViewModelBase{
         TextBox nameBox=new TextBox();
         Button addButton=new Button();
         TextBlock addButtonContent=new TextBlock();
-        nameBox.PlaceholderText="Awesome name!";
+        nameBox.PlaceholderText=PlaceholderLabel;
         nameBox.Text="";
-        nameLabelContent.Text="Enter a name:";
+        nameLabelContent.Text=NamePromptLabel;
         nameLabel.Content=nameLabelContent;
         nameLabel.Target=nameBox;
         content.Children.Add(nameLabel);
@@ -70,13 +81,13 @@ public partial class MainViewModel : ViewModelBase{
             ComboBox formatPicker=new ComboBox();
             List<Format> formats=CollectionsDao.GetAllFormats();
             formatPicker.ItemsSource=formats;
-            formatPicker.PlaceholderText="Select format";
+            formatPicker.PlaceholderText=AddFormatPromptLabel;
             formatPicker.SelectionChanged+=(sender,args)=>{
                 Format=(Format)formatPicker.SelectedItem;
             };
             content.Children.Add(formatPicker);
         }
-        addButtonContent.Text="Create!";
+        addButtonContent.Text=AddConfirmLabel;
         addButton.Content=addButtonContent;
         addButton.Click+=(sender, args) =>{
             if(nameBox.Text!=""){
@@ -89,13 +100,13 @@ public partial class MainViewModel : ViewModelBase{
         addFlyout.Content=content;
         return addFlyout;
     }
-    private Button BuildAddButton(string type,string title){
+    private Button BuildAddButton(string type,string titleProperty){
         Button addButton=new Button();
-        Flyout addFlyout=BuildAddFlyout("deck");
+        Flyout addFlyout=BuildAddFlyout(type);
         addButton.Flyout=addFlyout;
         StackPanel content=new StackPanel();
         TextBlock titleBlock=new TextBlock();
-        titleBlock.Text=title;
+        titleBlock.Bind(TextBlock.TextProperty,new Binding(titleProperty));
         content.Children.Add(titleBlock);
         addButton.Content=content;
         addButton.Classes.Add("collectionBox");
@@ -136,6 +147,17 @@ public partial class MainViewModel : ViewModelBase{
         SwitchLang(new CultureInfo("es"));
     }
     private void SwitchLang(CultureInfo culture){
+        Console.WriteLine("Switching to "+culture.Name);
         Localization.SwitchCulture(culture);
+        OnPropertyChanged(nameof(BinderLabel));
+        OnPropertyChanged(nameof(DecksLabel));
+        OnPropertyChanged(nameof(AddBinderButtonLabel));
+        OnPropertyChanged(nameof(AddDeckButtonLabel));
+        OnPropertyChanged(nameof(AddCollectionLabel));
+        OnPropertyChanged(nameof(NamePromptLabel));
+        OnPropertyChanged(nameof(AddFormatPromptLabel));
+        OnPropertyChanged(nameof(AddConfirmLabel));
+        OnPropertyChanged(nameof(PlaceholderLabel));
+        
     }
 }
