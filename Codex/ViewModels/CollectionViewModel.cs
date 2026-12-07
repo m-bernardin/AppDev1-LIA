@@ -13,7 +13,11 @@ public partial class CollectionViewModel : ViewModelBase{
     public bool AddMode{get;set;}
     [ObservableProperty]
     private string _searchText = string.Empty;
-    public String Legality{get;set;}
+    [ObservableProperty]
+    private string _importText = string.Empty;
+    [ObservableProperty]
+    private string _legality = string.Empty;
+    public bool CanImportFiles => Session.Get().CurrentCollectionId == 1;
     public List<Button> BuildCards(List<Card> cards){
         List<Button> boxes=new List<Button>();
         foreach(Card card in cards){
@@ -59,7 +63,9 @@ public partial class CollectionViewModel : ViewModelBase{
                 premierButton.Click+=(_,_)=>CollectionsDao.TogglePremiereCard(Session.Get().CurrentCollectionId,card.Id);
                 content.Children.Add(premierButton);
             }
-            Button setFaceImageButton=new Button{Content="Set Face Image",HorizontalAlignment=HorizontalAlignment.Center,Margin=new Avalonia.Thickness(0,5,0,0)};
+            if (Session.Get().CurrentCollectionId != 1)
+            {
+                Button setFaceImageButton=new Button{Content="Set Face Image",HorizontalAlignment=HorizontalAlignment.Center,Margin=new Avalonia.Thickness(0,5,0,0)};
             setFaceImageButton.Click += (_, _) =>
             {
                 if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("BINDER"))
@@ -77,6 +83,7 @@ public partial class CollectionViewModel : ViewModelBase{
             }
             };
             content.Children.Add(setFaceImageButton);
+            }
             if(Session.Get().CurrentCollectionId==1)build.Flyout=BuildFlyout(card);
             build.Content=content;
             build.Flyout=BuildFlyout(card);
@@ -136,5 +143,10 @@ public partial class CollectionViewModel : ViewModelBase{
     }
     public void ToggleAddMode(){
         AddMode=!AddMode;
+    }
+    public void ImportCardsFromCsv()
+    {
+        FileHandler.AddFromFile(ImportText);
+        ImportText = "";
     }
 }

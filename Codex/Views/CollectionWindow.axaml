@@ -26,6 +26,10 @@
                 </StackPanel>
             </Button>
             <Label x:Name="legalityLabel" Content="{Binding Legality}"/>
+            <TextBox x:Name="importBox" TextAlignment="Center" Text="{Binding ImportText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Paste CSV here..." IsVisible="{Binding CanImportFiles}"/>
+            <Button Content="Import CSV"
+            IsVisible="{Binding CanImportFiles}"
+            Click="ImportCsv"/>
         </WrapPanel>
         <WrapPanel x:Name="cardsPanel"/>
     </StackPanel>

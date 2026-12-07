@@ -59,9 +59,10 @@ public class CollectionsDao {
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var add=connection.CreateCommand();
-            add.CommandText="UPDATE Collections SET name=$name,imageUrl=$imageUrl;";
+            add.CommandText="UPDATE Collections SET name=$name,imageUrl=$imageUrl WHERE collectionId=$collectionId;";
             add.Parameters.AddWithValue("$name",binder.Name);
             add.Parameters.AddWithValue("$imageUrl",binder.FaceImageURL);
+            add.Parameters.AddWithValue("$collectionId",binder.Id);
             add.ExecuteNonQuery();
             return true;
         }catch(SqliteException e)
@@ -116,10 +117,11 @@ public class CollectionsDao {
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var add=connection.CreateCommand();
-            add.CommandText="UPDATE Collections SET formatId=$formatId,name=$name,imageUrl=$imageUrl WHERE ;";
-            add.Parameters.AddWithValue("$format",deck.PlayFormat.Id);
+            add.CommandText="UPDATE Collections SET formatId=$formatId,name=$name,imageUrl=$imageUrl WHERE collectionId=$collectionId;";
+            add.Parameters.AddWithValue("$formatId",deck.PlayFormat.Id);
             add.Parameters.AddWithValue("$name",deck.Name);
             add.Parameters.AddWithValue("$imageUrl",deck.FaceImageURL);
+            add.Parameters.AddWithValue("$collectionId",deck.Id);
             add.ExecuteNonQuery();
             return true;
         }catch(SqliteException e)

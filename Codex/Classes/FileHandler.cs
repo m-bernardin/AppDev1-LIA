@@ -8,8 +8,11 @@ public class FileHandler
 {
     public static bool AddFromFile(string path)
     {
-        using(TextFieldParser parser=new TextFieldParser(path))
+        try
+        {
+            using(TextFieldParser parser=new TextFieldParser(path))
             {
+                Console.WriteLine("Importing cards from file: "+path);
                 parser.TextFieldType = FieldType.Delimited;
                 parser.SetDelimiters(",");
                 parser.ReadFields();
@@ -22,9 +25,17 @@ public class FileHandler
                         Card card=ScryfallCall.CardNamed(fields[1]);
                         Console.WriteLine(card);
                         CardDao.AddCard(card);
+                        Card toAdd=CardDao.GetFirstCardWithName(card.Name);
+                        CollectionsDao.AddCardToCollection(toAdd.Id, 1,false);
                     }
                 }
             }
-        return true;
+            return true;
+        }catch(Exception e)
+        {
+            Console.WriteLine(e.Message);
+            return false;
+        }
+        
     }
 }

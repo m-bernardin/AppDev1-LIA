@@ -15,6 +15,7 @@ public partial class CollectionWindow : Window{
         vm.AddMode=false;
         this.titleLabel.Content=CollectionsDao.GetCollectionName(Session.Get().CurrentCollectionId);
         InitializeCards();
+        vm.SetLegality();
     }
     private void InitializeCards(){
         LoadCards(vm.GetCards());
@@ -30,6 +31,11 @@ public partial class CollectionWindow : Window{
     private void FinishEnter(object sender, Avalonia.Interactivity.RoutedEventArgs e){
         cardsPanel.Children.Clear();
         Console.WriteLine(vm.GetCards().Count);
+        LoadCards(vm.GetCards());
+    }
+    public void ImportCsv(object sender, Avalonia.Interactivity.RoutedEventArgs e){
+        vm.ImportCardsFromCsv();
+        cardsPanel.Children.Clear();
         LoadCards(vm.GetCards());
     }
 }

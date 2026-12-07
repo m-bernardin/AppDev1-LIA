@@ -29,6 +29,7 @@
                     </MenuItem>
                 </MenuItem>
             </Menu>
+            <Button x:Name="refreshButton" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Content="refresh" Click="Refresh" />
         </DockPanel>
         <Label Content="_Binders" Target="bindersPanel"/>
         <WrapPanel x:Name="bindersPanel"/>
