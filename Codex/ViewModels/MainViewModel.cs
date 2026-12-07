@@ -36,7 +36,7 @@ public partial class MainViewModel : ViewModelBase{
             };
             StackPanel content=new StackPanel();
             Image image=new Image();
-            LoadImage(collection.FaceImageURL,image);
+            AsyncImageLoader.ImageLoader.SetSource(image,collection.FaceImageURL);
             TextBlock title=new TextBlock();
             title.Text=collection.Name;
             content.Children.Add(image);
