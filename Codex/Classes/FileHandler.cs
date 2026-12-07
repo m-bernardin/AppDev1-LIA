@@ -17,7 +17,6 @@ public class FileHandler
                 {
                     Thread.Sleep(750);
                     string[] fields = parser.ReadFields();
-                    Console.WriteLine(fields[0]);
                     for(int i = 0; i < int.Parse(fields[0]); i++)
                     {
                         Card card=ScryfallCall.CardNamed(fields[1]);

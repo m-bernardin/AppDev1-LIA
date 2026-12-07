@@ -64,7 +64,7 @@ public class Card
         if(ManaCost.Contains("{W}")||OracleText.Contains("{W}"))colours.Add(Colours.WHITE);
         return colours;
     }
-    override public String ToString()
+    override public string ToString()
     {
         return $"Card: {Id} {Name} ({ManaCost})\n{TypeLine}\n{OracleText}\nPower/Toughness: {Power}/{Toughness}\nSet: {SetCode} Collector Number: {CollectorCode}\nOriginal Price: ${InitialPrice}\nLast Known Price: ${LastKnownPrice}\nBans: {String.Join(", ",Bans)} artUrl: {ArtUrl}\n treatment: {Treatment}\nFlavour Text: {FlavourText}";
     }
