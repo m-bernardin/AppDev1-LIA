@@ -269,7 +269,7 @@ public class CardDao
             using var del=connection.CreateCommand();
             del.CommandText="UPDATE CataloguedCards SET lastKnownPrice=$price WHERE cardId=$cardId;";
             del.Parameters.AddWithValue("$price",card.LastKnownPrice);
-            del.Parameters.AddWithValue("$id",card.Id);
+            del.Parameters.AddWithValue("$cardId",card.Id);
             del.ExecuteNonQuery();
             return true;
         }catch(SqliteException e)
