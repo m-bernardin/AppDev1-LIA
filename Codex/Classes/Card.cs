@@ -30,6 +30,7 @@ public class Card
             return LastKnownPrice*100/InitialPrice;
         }
     }
+    public List<Colours> ColourIdentity{get;set;} 
     public List<string> Bans{get;set;}
     public Card(int id,int dateAdded,double initialPrice,string scryfallUUID,string name,string manaCost,string artUrl,string oracleText,int power,int toughness,
     string typeLine,string treatment,string setCode,string collectorCode,double lastKnownPrice,string flavourText,List<string> bans)
@@ -51,6 +52,17 @@ public class Card
         LastKnownPrice=lastKnownPrice;
         FlavourText=flavourText;
         Bans=bans;
+        ColourIdentity=findColours();
+    }
+    private List<Colours>findColours()
+    {
+        List<Colours> colours=new List<Colours>();
+        if(ManaCost.Contains("{G}")||OracleText.Contains("{G}"))colours.Add(Colours.GREEN);
+        if(ManaCost.Contains("{R}")||OracleText.Contains("{R}"))colours.Add(Colours.RED);
+        if(ManaCost.Contains("{B}")||OracleText.Contains("{B}"))colours.Add(Colours.BLACK);
+        if(ManaCost.Contains("{U}")||OracleText.Contains("{U}"))colours.Add(Colours.BLUE);
+        if(ManaCost.Contains("{W}")||OracleText.Contains("{W}"))colours.Add(Colours.WHITE);
+        return colours;
     }
     override public String ToString()
     {

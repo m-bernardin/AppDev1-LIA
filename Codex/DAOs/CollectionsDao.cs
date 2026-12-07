@@ -116,7 +116,7 @@ public class CollectionsDao {
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var add=connection.CreateCommand();
-            add.CommandText="UPDATE Collections SET formatId=$formatId,name=$name,imageUrl=$imageUrl;";
+            add.CommandText="UPDATE Collections SET formatId=$formatId,name=$name,imageUrl=$imageUrl WHERE ;";
             add.Parameters.AddWithValue("$format",deck.PlayFormat.Id);
             add.Parameters.AddWithValue("$name",deck.Name);
             add.Parameters.AddWithValue("$imageUrl",deck.FaceImageURL);
@@ -189,5 +189,34 @@ public class CollectionsDao {
             Console.WriteLine(e);
             return false;
         }
+    }
+    public List<Format> GetAllFormats()
+    {
+        using var connection= new SqliteConnection(Database.GetDBSource());
+        connection.Open();
+        using var get=connection.CreateCommand();
+        get.CommandText="SELECT * FROM Formats;";
+        using var reader=get.ExecuteReader();
+        List<Format> formats=new List<Format>();
+        while (reader.Read())
+        {
+            formats.Add(new Format(reader.GetInt32(0),reader.GetString(1),reader.GetInt32(2),reader.GetBoolean(3),reader.GetBoolean(4),reader.GetBoolean(5),reader.GetInt32(6),reader.GetInt32(7)));
+        }
+        return formats;
+    }
+    public static bool ContainsBanned(int collectionId,int formatId)
+    {
+        using var connection= new SqliteConnection(Database.GetDBSource());
+        connection.Open();
+        using var get=connection.CreateCommand();
+        get.CommandText="SELECT COUNT(*) FROM CataloguedCards WHERE cardId IS IN(SELECT cardId FROM CardLinks WHERE collectionIs=$collectionId) AND cardId IS IN(SELECT cardId FROM Bans WHERE formatId=$formatId);";
+        get.Parameters.AddWithValue("$collectionId",collectionId);
+        get.Parameters.AddWithValue("$formatId",formatId);
+        using var reader=get.ExecuteReader();
+        while (reader.Read())
+        {
+            if(reader.GetInt32(0)>0)return true;
+        }
+        return false;
     }
 }

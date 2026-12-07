@@ -99,7 +99,35 @@ public class Database
 
             """;
             createLinks.ExecuteNonQuery();
+            AddDefaults();
         }catch(SqliteException e)
+        {
+            Console.WriteLine(e);
+        }
+    }
+    private static void AddDefaults()
+    {
+        try
+        {
+            using var connection=new SqliteConnection(source);
+            connection.Open();
+            using var addFormat=connection.CreateCommand();
+            addFormat.CommandText="INSERT INTO Formats(name,deckSize,enforceColourIdentity,strictSize,premierCard,maxPremiers,minPremiers) VALUES('commander',100,true,true,true,1,1),('standard',60,false,false,false,0,0),('modern',60,false,false,false,0,0);";
+            addFormat.ExecuteNonQuery();
+        }
+        catch (SqliteException e)
+        {
+            Console.WriteLine(e);
+        }
+        try
+        {
+            using var connection=new SqliteConnection(source);
+            connection.Open();
+            using var addCollections=connection.CreateCommand();
+            addCollections.CommandText="INSERT INTO Collections(name,type,imageUrl) VALUES('Collection','BINDER',''),('Wishlist','BINDER','')";
+            addCollections.ExecuteNonQuery();
+        }
+        catch (SqliteException e)
         {
             Console.WriteLine(e);
         }
