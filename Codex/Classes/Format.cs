@@ -21,4 +21,7 @@ public class Format
         MaxPremiers=maxPremiers;
         MinPremiers=minPremiers;
     }
+    public override string ToString(){
+        return Name;
+    }
 }
