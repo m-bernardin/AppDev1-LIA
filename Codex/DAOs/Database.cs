@@ -99,7 +99,7 @@ public class Database
 
             """;
             createLinks.ExecuteNonQuery();
-            AddDefaults();
+            //SAddDefaults();
         }catch(SqliteException e)
         {
             Console.WriteLine(e);

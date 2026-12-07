@@ -142,9 +142,6 @@ public class CollectionsDao {
             add.Parameters.AddWithValue("$cardId",cardId);
             add.Parameters.AddWithValue("$collectionId",collectionId);
             add.Parameters.AddWithValue("$premier",premier);
-            Console.WriteLine(add.CommandText);
-            Console.WriteLine(add.Parameters[0].Value);
-            Console.WriteLine(add.Parameters[1].Value);
             add.ExecuteNonQuery();
             return true;
         }catch(SqliteException e)

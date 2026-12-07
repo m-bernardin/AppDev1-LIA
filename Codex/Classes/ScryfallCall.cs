@@ -39,6 +39,8 @@ public class ScryfallCall
             int toughness=card.Power!=null?int.Parse(card.Power):-1;
             int power=card.Toughness!=null?int.Parse(card.Toughness):-1;
             if(card.Prices.USD==null)card.Prices.USD="0.0";
+            if(card.ManaCost==null) card.ManaCost="";
+            if(card.OracleText==null)card.OracleText="";
             List<string> bans=new List<string>();
             if(card.Legalities.Modern.Equals("not_legal"))bans.Add("modern");
             if(card.Legalities.Commander.Equals("not_legal"))bans.Add("commander");
@@ -55,6 +57,8 @@ public class ScryfallCall
         {
             int toughness=card.Power!=null?int.Parse(card.Power):-1;
             int power=card.Toughness!=null?int.Parse(card.Toughness):-1;
+            if(card.ManaCost==null) card.ManaCost="";
+            if(card.OracleText==null)card.OracleText="";
             List<string> bans=new List<string>();
             if(card.Legalities.Modern.Equals("not_legal"))bans.Add("modern");
             if(card.Legalities.Commander.Equals("not_legal"))bans.Add("commander");

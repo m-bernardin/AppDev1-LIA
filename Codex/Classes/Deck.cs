@@ -15,8 +15,13 @@ public class Deck : CardCollection
         if(!PlayFormat.StrictSize&&size<PlayFormat.DeckSize)return false;
         if(CollectionsDao.ContainsBanned(Id,PlayFormat.Id)) return false;
         List<Card> premiers=CardDao.GetPremiers(Id);
-        if(premiers.Count<PlayFormat.MinPremiers) return false;
-        if(premiers.Count>PlayFormat.MaxPremiers)return false;
+        if(PlayFormat.PremierCard&&premiers.Count<PlayFormat.MinPremiers) return false;
+        if(PlayFormat.PremierCard&&premiers.Count>PlayFormat.MaxPremiers)return false;
+        if (PlayFormat.PremierCard && PlayFormat.EnforceColourIdentity)
+        {
+            HashSet<Colours> colourIdentity=new HashSet<Colours>();
+            foreach(Card prem in premiers) colourIdentity.UnionWith(prem.ColourIdentity);
+        }
         return true;
     }
 }
