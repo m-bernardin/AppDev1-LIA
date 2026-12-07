@@ -107,6 +107,7 @@ public partial class MainViewModel : ViewModelBase{
         StackPanel content=new StackPanel();
         TextBlock titleBlock=new TextBlock();
         titleBlock.Bind(TextBlock.TextProperty,new Binding(titleProperty));
+        titleBlock.Classes.Add("addButtonTextBlock");
         content.Children.Add(titleBlock);
         addButton.Content=content;
         addButton.Classes.Add("collectionBox");

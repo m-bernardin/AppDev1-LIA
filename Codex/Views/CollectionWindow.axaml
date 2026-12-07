@@ -13,18 +13,29 @@
     <Design.DataContext>
         <vm:MainViewModel/>
     </Design.DataContext>
+    <Window.Styles>
+        <Style Selector="TextBlock">
+            <Setter Property="FontFamily" Value="avares://Assets/Quattrocento/Quattrocento"/>
+        </Style>
+        <Style Selector="TextBlock.title">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="35"/>
+        </Style>
+    </Window.Styles>
     <ScrollViewer>
     <StackPanel>
-        <Label x:Name="titleLabel" Content="collectionName"/>
+        <TextBlock x:Name="titleLabel" Text="collectionName" Classes="title"/>
         <WrapPanel x:Name="menuPanel">
             <Button x:Name="addButton" Content="_Add Cards" Click="ToggleAddMode"/>
             <TextBox x:Name="searchBox" TextAlignment="Center" Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="t:book o:spell t:creature" LostFocus="FinishEnter" />
+            <!--
             <Button x:Name="infoButton">
                 <StackPanel Orientation="Horizontal">
                     <PathIcon Data=""/>
                     <TextBlock Text="Info" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
+            -->
             <Label x:Name="legalityLabel" Content="{Binding Legality}"/>
             <TextBox x:Name="importBox" TextAlignment="Center" Text="{Binding ImportText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Paste CSV here..." IsVisible="{Binding CanImportFiles}"/>
             <Button Content="Import CSV"

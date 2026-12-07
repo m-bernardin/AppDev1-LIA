@@ -28,19 +28,16 @@ public partial class CollectionViewModel : ViewModelBase{
     public List<Button> BuildCards(List<Card> cards){
         List<Button> boxes=new List<Button>();
         foreach(Card card in cards){
-            Button build=new Button{Width=200,Height=270,Margin=new Avalonia.Thickness(5),Padding=new Avalonia.Thickness(4)};
+            Button build=new Button{Width=200,Height=450,Margin=new Avalonia.Thickness(5),Padding=new Avalonia.Thickness(4)};
             StackPanel content=new StackPanel();
-            Image image=new Image{Width=150,Height=150,HorizontalAlignment=HorizontalAlignment.Center};
-            // TODO add check for connectivity
+            Image image=new Image{Width=150,Height=300,HorizontalAlignment=HorizontalAlignment.Center};
             AsyncImageLoader.ImageLoader.SetSource(image,card.ArtUrl);
             TextBlock title=new TextBlock{TextAlignment=TextAlignment.Center,TextWrapping=TextWrapping.Wrap};
             title.Text=card.Name;
             content.Children.Add(image);
             content.Children.Add(title);
-            if (AddMode)
-            {
-                Button addButton = new Button
-                {
+            if (AddMode){
+                Button addButton = new Button{
                     Content = AddCardButtonText,
                     HorizontalAlignment = HorizontalAlignment.Center,
                     Margin = new Avalonia.Thickness(0, 5, 0, 0)
@@ -54,10 +51,8 @@ public partial class CollectionViewModel : ViewModelBase{
                     else CollectionsDao.AddCardToCollection(card.Id, Session.Get().CurrentCollectionId,false);};
                 content.Children.Add(addButton);
             }
-            else
-            {
-                Button removeButton = new Button
-                {
+            else{
+                Button removeButton = new Button{
                     Content = RemoveButtonText,
                     HorizontalAlignment = HorizontalAlignment.Center,
                     Margin = new Avalonia.Thickness(0, 5, 0, 0)
@@ -119,40 +114,32 @@ public partial class CollectionViewModel : ViewModelBase{
     }
     public List<Card> GetCards(){
         Console.WriteLine(SearchText);
-        if (AddMode == false)
-        {
+        if (AddMode == false){
             if(SearchText==null||SearchText=="")return CardDao.GetCardsInCollection(Session.Get().CurrentCollectionId);
             else return QueryInterpreter.Search(Session.Get().CurrentCollectionId,SearchText);
         }
-        else
-        {
+        else{
             if(SearchText==null||SearchText=="")return new List<Card>();
-            else if (Session.Get().CurrentCollectionId == 1||Session.Get().CurrentCollectionId == 2)
-            {
+            else if (Session.Get().CurrentCollectionId == 1){
                 return ScryfallCall.SearchCards(SearchText);
             }
-            else
-            {
+            else{
                 return QueryInterpreter.Search(1,SearchText);
             }
         }
     }
-    public void SetLegality()
-    {
-        if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("DECK"))
-        {
+    public void SetLegality(){
+        if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("DECK")){
             Legality=CollectionsDao.GetDeck(Session.Get().CurrentCollectionId).IsLegal()?LegalDeckState:IllegalDeckState;
         }
-        else
-        {
+        else{
             Legality="";
         }
     }
     public void ToggleAddMode(){
         AddMode=!AddMode;
     }
-    public void ImportCardsFromCsv()
-    {
+    public void ImportCardsFromCsv(){
         FileHandler.AddFromFile(ImportText);
         ImportText = "";
     }
