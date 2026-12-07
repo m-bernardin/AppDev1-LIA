@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection.Metadata;
+using System.Runtime.InteropServices;
 using Microsoft.Data.Sqlite;
 
 public class CardDao
@@ -110,6 +112,7 @@ public class CardDao
     }
     public static bool AddCard(Card card)
     {
+        if(card==null)return false;
         try
         {
             using var connection= new SqliteConnection(Database.GetDBSource());
@@ -120,18 +123,22 @@ public class CardDao
             add.Parameters.AddWithValue("$initialPrice",card.InitialPrice);
             add.Parameters.AddWithValue("$scryfallUUID",card.ScryfallUUID);
             add.Parameters.AddWithValue("$name",card.Name);
+            if(card.ManaCost==null)card.ManaCost="";
             add.Parameters.AddWithValue("$manaCost",card.ManaCost);
             add.Parameters.AddWithValue("$imageAddress",card.ArtUrl);
+            if(card.OracleText==null)card.OracleText="";
             add.Parameters.AddWithValue("$oracleText",card.OracleText);
             add.Parameters.AddWithValue("$power",card.Power);
             add.Parameters.AddWithValue("$toughness",card.Toughness);
             add.Parameters.AddWithValue("$typeLine",card.TypeLine);
             add.Parameters.AddWithValue("$treatment",card.Treatment);
             add.Parameters.AddWithValue("$setCode",card.SetCode);
+            if(card.CollectorCode==null)card.CollectorCode="";
             add.Parameters.AddWithValue("$collectorCode",card.CollectorCode);
             add.Parameters.AddWithValue("$lastKnownPrice",card.LastKnownPrice);
             if(card.FlavourText==null)card.FlavourText="";
             add.Parameters.AddWithValue("$flavourText",card.FlavourText);
+            for(int i = 0; i < add.Parameters.Count; i++)
             add.ExecuteNonQuery();
             using var getFormats=connection.CreateCommand();
             getFormats.CommandText="SELECT formatId,name FROM Formats;";

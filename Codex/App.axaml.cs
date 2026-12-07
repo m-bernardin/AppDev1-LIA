@@ -12,13 +12,6 @@ public partial class App : Application
 {
     public override void Initialize()
     {
-        Database.Initialize();
-        Binder binder=CollectionsDao.GetBinders()[0];
-        Console.WriteLine(binder.Name);
-        foreach(Card card in CardDao.getCardsFromCollectionByName(binder.Id,"Butler"))
-        {
-            Console.WriteLine(card.Name);
-        }
         AvaloniaXamlLoader.Load(this);
     }
 

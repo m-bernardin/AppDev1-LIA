@@ -13,7 +13,7 @@ public class CollectionsDao {
         List<Binder> binders=new List<Binder>();
         while (reader.Read())
         {
-            binders.Add(new Binder(reader.GetInt32(0),reader.GetString(2),reader.GetString(3)));
+            binders.Add(new Binder(reader.GetInt32(0),reader.GetString(2),reader.GetString(4)));
         }
         return binders;
     }

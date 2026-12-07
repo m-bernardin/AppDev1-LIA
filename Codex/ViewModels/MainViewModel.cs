@@ -2,13 +2,16 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net.Http;
+using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Data;
 using Avalonia.Media.Imaging;
 using Codex.Views;
 using CommunityToolkit.Mvvm.Input;
+using ImageExample.Helpers;
 
 namespace Codex.ViewModels;
 
@@ -35,7 +38,7 @@ public partial class MainViewModel : ViewModelBase{
             StackPanel content=new StackPanel();
             Image image=new Image();
             // TODO add check for connectivity
-            await LoadImage(collection.FaceImageURL,image);
+            AsyncImageLoader.ImageLoader.SetSource(image,collection.FaceImageURL);
             TextBlock title=new TextBlock();
             title.Text=collection.Name;
             content.Children.Add(image);
@@ -44,12 +47,6 @@ public partial class MainViewModel : ViewModelBase{
             boxes.Add(build);
         }
         return boxes;
-    }
-    private static async Task LoadImage(string url,Image source){
-        using var client = new HttpClient();
-        var bytes = await client.GetByteArrayAsync(url);
-        using var stream = new MemoryStream(bytes);
-        source.Source=new Bitmap(stream);
     }
     [RelayCommand]
     private void LoadCollection(string collectionIdString){

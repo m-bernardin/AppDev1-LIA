@@ -21,6 +21,32 @@ public class ScryfallCall
         }
         return new List<Card>();
     }
+    public static Card CardNamed(string query)
+    {
+        var client=new RestClient("https://api.scryfall.com");
+        var request=new RestRequest("cards/named");
+        request.AddParameter("exact",query);
+        var response=client.Execute(request);
+        if (response.StatusCode == System.Net.HttpStatusCode.OK)
+        {
+            return ConvertCardFromJSON(response.Content);       
+        }
+        return null;
+    }
+    private static Card ConvertCardFromJSON(string json)
+    {
+        ScryfallCard card=JsonSerializer.Deserialize<ScryfallCard>(json);
+            int toughness=card.Power!=null?int.Parse(card.Power):-1;
+            int power=card.Toughness!=null?int.Parse(card.Toughness):-1;
+            if(card.Prices.USD==null)card.Prices.USD="0.0";
+            List<string> bans=new List<string>();
+            if(card.Legalities.Modern.Equals("not_legal"))bans.Add("modern");
+            if(card.Legalities.Commander.Equals("not_legal"))bans.Add("commander");
+            if(card.Legalities.Standard.Equals("not_legal"))bans.Add("standard");
+            if(card.Legalities.Pauper.Equals("not_legal"))bans.Add("pauper");
+            return new Card(0,0,Double.Parse(card.Prices.USD,CultureInfo.InvariantCulture),card.Id,card.Name,card.ManaCost,card.ImageUris.PNG,card.OracleText,power,toughness,
+            card.TypeLine,"",card.SetCode,card.CollectorCode,Double.Parse(card.Prices.USD,CultureInfo.InvariantCulture),card.FlavorText,bans);
+    }
     private static List<Card> ConvertFromJSON(string json)
     {
         ScryfallList list=JsonSerializer.Deserialize<ScryfallList>(json);
