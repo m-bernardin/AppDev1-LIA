@@ -187,7 +187,7 @@ public class CollectionsDao {
             return false;
         }
     }
-    public List<Format> GetAllFormats()
+    public static List<Format> GetAllFormats()
     {
         using var connection= new SqliteConnection(Database.GetDBSource());
         connection.Open();
