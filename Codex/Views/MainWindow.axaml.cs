@@ -17,9 +17,9 @@ public partial class MainWindow : Window{
         foreach(Button collectionButton in collectionButtons)bindersPanel.Children.Add(collectionButton);
     }
     private void LoadBinders(){
-        LoadCollection(vm.BuildBinders().Result);
+        LoadCollection(vm.BuildBinders());
     }
     private void LoadDecks(){
-        LoadCollection(vm.BuildDecks().Result);
+        LoadCollection(vm.BuildDecks());
     }
 }
