@@ -38,7 +38,7 @@ public partial class MainViewModel : ViewModelBase{
                 Margin=new Avalonia.Thickness(5),
                 Padding=new Avalonia.Thickness(4),
                 Command=LoadCollectionCommand,
-                CommandParameter=collection.Id.ToString()
+ CommandParameter=collection.Id.ToString()
             };
             StackPanel content=new StackPanel();
             Image image=new Image()
@@ -77,7 +77,12 @@ public partial class MainViewModel : ViewModelBase{
         content.Children.Add(nameLabel);
         content.Children.Add(nameBox);
         if(type.Equals("deck")){
-            // TODO make it accept formats
+            AutoCompleteBox formatPicker=new AutoCompleteBox();
+            List<Format> formats=CollectionsDao.GetAllFormats();
+            List<String> formatStrings=new List<String>();
+            formats.ForEach(t=>formatStrings.Add(t.Name));
+            formatPicker.ItemsSource=formatStrings;
+            formatPicker.PlaceholderText="Enter format";
         }
         addButtonContent.Text="Create!";
         addButton.Content=addButtonContent;
@@ -107,7 +112,6 @@ public partial class MainViewModel : ViewModelBase{
     private void LoadCollection(string collectionIdString){
         int collectionId=int.Parse(collectionIdString);
         Session.Get().CurrentCollectionId=collectionId;
-        // TODO look into doing this properly
         if (Application.Current.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop){
             desktop.MainWindow = new CollectionWindow();
             desktop.MainWindow.Show();
