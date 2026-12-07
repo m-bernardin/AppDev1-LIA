@@ -47,10 +47,22 @@
   <data name="Collection.addToggle">
     <value>Añadir tarjetas</value>
   </data>
-  <data name="Collection.browseToggle">
-    <value>Explorar tarjetas</value>
-  </data>
   <data name="Collection.dateAdded">
     <value>Agregado:</value>
+  </data>
+  <data name="Collection.setFaceImageButton">
+    <value>Establecer como imagen de cara</value>
+  </data>
+  <data name="Collection.removeButton">
+    <value>Eliminar</value>
+  </data>
+  <data name="Collection.legalDeckState">
+    <value>Legal</value>
+  </data>
+  <data name="Collection.illegalDeckState">
+    <value>Ilegal</value>
+  </data>
+  <data name="Collection.premierToggle">
+    <value>Alternar Primer Ministro</value>
   </data>
 </root>

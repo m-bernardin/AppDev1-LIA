@@ -47,10 +47,22 @@
   <data name="Collection.addToggle">
     <value>Ajouter des Cartes</value>
   </data>
-  <data name="Collection.browseToggle">
-    <value>Regarder les Cartes</value>
-  </data>
   <data name="Collection.dateAdded">
     <value>Ajouter:</value>
+  </data>
+  <data name="Collection.setFaceImageButton">
+    <value>Choisir Comme Icone</value>
+  </data>
+  <data name="Collection.removeButton">
+    <value>Enlever</value>
+  </data>
+  <data name="Collection.legalDeckState">
+    <value>Légal</value>
+  </data>
+  <data name="Collection.illegalDeckState">
+    <value>Illégal</value>
+  </data>
+  <data name="Collection.premierToggle">
+    <value>Basculer comme Premier</value>
   </data>
 </root>

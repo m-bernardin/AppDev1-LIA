@@ -47,10 +47,22 @@
   <data name="Collection.addToggle">
     <value>Add Cards</value>
   </data>
-  <data name="Collection.browseToggle">
-    <value>Browse Cards</value>
-  </data>
   <data name="Collection.dateAdded">
     <value>Added:</value>
+  </data>
+  <data name="Collection.setFaceImageButton">
+    <value>Set as Face Image</value>
+  </data>
+  <data name="Collection.removeButton">
+    <value>Remove</value>
+  </data>
+  <data name="Collection.legalDeckState">
+    <value>Legal</value>
+  </data>
+  <data name="Collection.illegalDeckState">
+    <value>Illegal</value>
+  </data>
+  <data name="Collection.premierToggle">
+    <value>Toggle Premier</value>
   </data>
 </root>
