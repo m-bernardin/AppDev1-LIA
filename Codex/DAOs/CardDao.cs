@@ -1,26 +1,23 @@
 using System;
 using System.Collections.Generic;
 using Microsoft.Data.Sqlite;
-
-public class CardDao
-{
-    public static List<Card> GetAllCards()
-    {
+using Codex.Classes;
+namespace Codex.DAOs;
+public class CardDao{
+    public static List<Card> GetAllCards(){
         using var connection= new SqliteConnection(Database.GetDBSource());
         connection.Open();
         using var get=connection.CreateCommand();
         get.CommandText="SELECT * FROM CataloguedCards;";
         using var reader=get.ExecuteReader();
         List<Card> cards=new List<Card>();
-        while (reader.Read())
-        {
+        while (reader.Read()){
             using var getBans=connection.CreateCommand();
             getBans.CommandText="SELECT name FROM Formats WHERE FormatId IN(SELECT FormatId FROM Bans WHERE cardId=$id);";
             getBans.Parameters.AddWithValue("$id",reader.GetInt32(0));
             using var reader2=getBans.ExecuteReader();
             List<string> bans=new List<string>();
-            while (reader2.Read())
-            {
+            while (reader2.Read()){
                 bans.Add(reader2.GetString(0));
             }
             cards.Add(new Card(reader.GetInt32(0),reader.GetInt32(1),reader.GetDouble(2),reader.GetString(3),reader.GetString(4),
@@ -29,8 +26,7 @@ public class CardDao
         }
         return cards;
     }
-    public static List<Card> GetCardsInCollection(int id)
-    {
+    public static List<Card> GetCardsInCollection(int id){
         using var connection= new SqliteConnection(Database.GetDBSource());
         connection.Open();
         using var get=connection.CreateCommand();
@@ -38,15 +34,13 @@ public class CardDao
         get.Parameters.AddWithValue("$id",id);
         using var reader=get.ExecuteReader();
         List<Card> cards=new List<Card>();
-        while (reader.Read())
-        {
+        while (reader.Read()){
             using var getBans=connection.CreateCommand();
             getBans.CommandText="SELECT name FROM Formats WHERE FormatId IN(SELECT FormatId FROM Bans WHERE cardId=$id);";
             getBans.Parameters.AddWithValue("$id",reader.GetInt32(0));
             using var reader2=getBans.ExecuteReader();
             List<string> bans=new List<string>();
-            while (reader2.Read())
-            {
+            while (reader2.Read()){
                 bans.Add(reader2.GetString(0));
             }
             cards.Add(new Card(reader.GetInt32(0),reader.GetInt32(1),reader.GetDouble(2),reader.GetString(3),reader.GetString(4),
@@ -55,8 +49,7 @@ public class CardDao
         }
         return cards;
     }
-    public static List<Card> getCardsFromCollectionByName(int id,string name)
-    {
+    public static List<Card> getCardsFromCollectionByName(int id,string name){
         using var connection= new SqliteConnection(Database.GetDBSource());
         connection.Open();
         using var get=connection.CreateCommand();
@@ -65,15 +58,13 @@ public class CardDao
         get.Parameters.AddWithValue("$name","%"+name.ToLower()+"%");
         using var reader=get.ExecuteReader();
         List<Card> cards=new List<Card>();
-        while (reader.Read())
-        {
+        while (reader.Read()){
             using var getBans=connection.CreateCommand();
             getBans.CommandText="SELECT name FROM Formats WHERE FormatId IN(SELECT FormatId FROM Bans WHERE cardId=$id);";
             getBans.Parameters.AddWithValue("$id",reader.GetInt32(0));
             using var reader2=getBans.ExecuteReader();
             List<string> bans=new List<string>();
-            while (reader2.Read())
-            {
+            while (reader2.Read()){
                 bans.Add(reader2.GetString(0));
             }
             cards.Add(new Card(reader.GetInt32(0),reader.GetInt32(1),reader.GetDouble(2),reader.GetString(3),reader.GetString(4),
@@ -82,8 +73,7 @@ public class CardDao
         }
         return cards;
     }
-    public static List<Card> getCardsFromCollectionByType(int id,string type)
-    {
+    public static List<Card> getCardsFromCollectionByType(int id,string type){
         using var connection= new SqliteConnection(Database.GetDBSource());
         connection.Open();
         using var get=connection.CreateCommand();
@@ -92,15 +82,13 @@ public class CardDao
         get.Parameters.AddWithValue("$type","%"+type.ToLower()+"%");
         using var reader=get.ExecuteReader();
         List<Card> cards=new List<Card>();
-        while (reader.Read())
-        {
+        while (reader.Read()){
             using var getBans=connection.CreateCommand();
             getBans.CommandText="SELECT name FROM Formats WHERE FormatId IN(SELECT FormatId FROM Bans WHERE cardId=$id);";
             getBans.Parameters.AddWithValue("$id",reader.GetInt32(0));
             using var reader2=getBans.ExecuteReader();
             List<string> bans=new List<string>();
-            while (reader2.Read())
-            {
+            while (reader2.Read()){
                 bans.Add(reader2.GetString(0));
             }
             cards.Add(new Card(reader.GetInt32(0),reader.GetInt32(1),reader.GetDouble(2),reader.GetString(3),reader.GetString(4),
@@ -109,8 +97,7 @@ public class CardDao
         }
         return cards;
     }
-    public static List<Card> getCardsFromCollectionByOracle(int id,string oracle)
-    {
+    public static List<Card> getCardsFromCollectionByOracle(int id,string oracle){
         using var connection= new SqliteConnection(Database.GetDBSource());
         connection.Open();
         using var get=connection.CreateCommand();
@@ -119,15 +106,13 @@ public class CardDao
         get.Parameters.AddWithValue("$oracle","%"+oracle.ToLower()+"%");
         using var reader=get.ExecuteReader();
         List<Card> cards=new List<Card>();
-        while (reader.Read())
-        {
+        while (reader.Read()){
             using var getBans=connection.CreateCommand();
             getBans.CommandText="SELECT name FROM Formats WHERE FormatId IN(SELECT FormatId FROM Bans WHERE cardId=$id);";
             getBans.Parameters.AddWithValue("$id",reader.GetInt32(0));
             using var reader2=getBans.ExecuteReader();
             List<string> bans=new List<string>();
-            while (reader2.Read())
-            {
+            while (reader2.Read()){
                 bans.Add(reader2.GetString(0));
             }
             cards.Add(new Card(reader.GetInt32(0),reader.GetInt32(1),reader.GetDouble(2),reader.GetString(3),reader.GetString(4),
@@ -136,8 +121,7 @@ public class CardDao
         }
         return cards;
     }
-    public static List<Card> GetCardsNotInCollection(int id)
-    {
+    public static List<Card> GetCardsNotInCollection(int id){
         using var connection= new SqliteConnection(Database.GetDBSource());
         connection.Open();
         using var get=connection.CreateCommand();
@@ -145,15 +129,13 @@ public class CardDao
         get.Parameters.AddWithValue("$id",id);
         using var reader=get.ExecuteReader();
         List<Card> cards=new List<Card>();
-        while (reader.Read())
-        {
+        while (reader.Read()){
             using var getBans=connection.CreateCommand();
             getBans.CommandText="SELECT name FROM Formats WHERE FormatId IN(SELECT FormatId FROM Bans WHERE cardId=$id);";
             getBans.Parameters.AddWithValue("$id",reader.GetInt32(0));
             using var reader2=getBans.ExecuteReader();
             List<string> bans=new List<string>();
-            while (reader2.Read())
-            {
+            while (reader2.Read()){
                 bans.Add(reader2.GetString(0));
             }
             cards.Add(new Card(reader.GetInt32(0),reader.GetInt32(1),reader.GetDouble(2),reader.GetString(3),reader.GetString(4),
@@ -162,8 +144,7 @@ public class CardDao
         }
         return cards;
     }
-    public static Card GetFirstCardWithName(string name)
-    {
+    public static Card GetFirstCardWithName(string name){
         using var connection= new SqliteConnection(Database.GetDBSource());
         connection.Open();
         using var get=connection.CreateCommand();
@@ -171,15 +152,13 @@ public class CardDao
         get.Parameters.AddWithValue("$name",name);
         using var reader=get.ExecuteReader();
         List<Card> cards=new List<Card>();
-        while (reader.Read())
-        {
+        while (reader.Read()){
             using var getBans=connection.CreateCommand();
             getBans.CommandText="SELECT name FROM Formats WHERE FormatId IN(SELECT FormatId FROM Bans WHERE cardId=$id);";
             getBans.Parameters.AddWithValue("$id",reader.GetInt32(0));
             using var reader2=getBans.ExecuteReader();
             List<string> bans=new List<string>();
-            while (reader2.Read())
-            {
+            while (reader2.Read()){
                 bans.Add(reader2.GetString(0));
             }
             return new Card(reader.GetInt32(0),reader.GetInt32(1),reader.GetDouble(2),reader.GetString(3),reader.GetString(4),
@@ -188,11 +167,9 @@ public class CardDao
         }
         return null;
     }
-    public static bool AddCard(Card card)
-    {
+    public static bool AddCard(Card card){
         if(card==null)return false;
-        try
-        {
+        try{
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var add=connection.CreateCommand();
@@ -235,16 +212,13 @@ public class CardDao
                 }
             }
             return true;
-        }catch(SqliteException e)
-        {
+        }catch(SqliteException e){
             Console.WriteLine(e);
             return false;
         }
     }
-    public static bool DeleteCard(int id)
-    {
-        try
-        {
+    public static bool DeleteCard(int id){
+        try{
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var del=connection.CreateCommand();
@@ -252,16 +226,13 @@ public class CardDao
             del.Parameters.AddWithValue("$id",id);
             del.ExecuteNonQuery();
             return true;
-        }catch(SqliteException e)
-        {
+        }catch(SqliteException e){
             Console.WriteLine(e);
             return false;
         }
     }
-    public static bool UpdatePrice(Card card)
-    {
-        try
-        {
+    public static bool UpdatePrice(Card card){
+        try{
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var del=connection.CreateCommand();
@@ -270,14 +241,12 @@ public class CardDao
             del.Parameters.AddWithValue("$cardId",card.Id);
             del.ExecuteNonQuery();
             return true;
-        }catch(SqliteException e)
-        {
+        }catch(SqliteException e){
             Console.WriteLine(e);
             return false;
         }
     }
-    public static List<Card> GetPremiers(int id)
-    {
+    public static List<Card> GetPremiers(int id){
         using var connection= new SqliteConnection(Database.GetDBSource());
         connection.Open();
         using var get=connection.CreateCommand();
@@ -285,15 +254,13 @@ public class CardDao
         get.Parameters.AddWithValue("$id",id);
         using var reader=get.ExecuteReader();
         List<Card> cards=new List<Card>();
-        while (reader.Read())
-        {
+        while (reader.Read()){
             using var getBans=connection.CreateCommand();
             getBans.CommandText="SELECT name FROM Formats WHERE FormatId IN(SELECT FormatId FROM Bans WHERE cardId=$id);";
             getBans.Parameters.AddWithValue("$id",reader.GetInt32(0));
             using var reader2=getBans.ExecuteReader();
             List<string> bans=new List<string>();
-            while (reader2.Read())
-            {
+            while (reader2.Read()){
                 bans.Add(reader2.GetString(0));
             }
             cards.Add(new Card(reader.GetInt32(0),reader.GetInt32(1),reader.GetDouble(2),reader.GetString(3),reader.GetString(4),

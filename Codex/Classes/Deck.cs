@@ -1,3 +1,4 @@
+namespace Codex.Classes;
 using System.Collections.Generic;
 
 public class Deck : CardCollection{

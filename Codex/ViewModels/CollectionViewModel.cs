@@ -4,6 +4,8 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Codex.Classes;
+using Codex.DAOs;
+using Codex.Lang;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Codex.ViewModels;
@@ -69,29 +71,24 @@ public partial class CollectionViewModel : ViewModelBase{
                 premierButton.Click+=(_,_)=>CollectionsDao.TogglePremiereCard(Session.Get().CurrentCollectionId,card.Id);
                 content.Children.Add(premierButton);
             }
-            if (Session.Get().CurrentCollectionId != 1)
-            {
+            if (Session.Get().CurrentCollectionId != 1){
                 Button setFaceImageButton=new Button{
                     Content=SetFaceImageButtonText,
                 };
                 setFaceImageButton.Classes.Add("modifyButton");
-            setFaceImageButton.Click += (_, _) =>
-            {
-                if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("BINDER"))
-                {
-                    Binder binder=CollectionsDao.GetBinder(Session.Get().CurrentCollectionId);
-                    binder.FaceImageURL=card.ArtUrl;
-                    CollectionsDao.UpdateBinder(binder);
-
-            }
-            else if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("DECK"))
-            {
-                Deck deck=CollectionsDao.GetDeck(Session.Get().CurrentCollectionId);
-                deck.FaceImageURL=card.ArtUrl;
-                CollectionsDao.UpdateDeck(deck);
-            }
-            };
-            content.Children.Add(setFaceImageButton);
+                setFaceImageButton.Click += (_, _)=>{
+                    if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("BINDER")){
+                        Binder binder=CollectionsDao.GetBinder(Session.Get().CurrentCollectionId);
+                        binder.FaceImageURL=card.ArtUrl;
+                        CollectionsDao.UpdateBinder(binder);
+                    }
+                    else if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("DECK")){
+                        Deck deck=CollectionsDao.GetDeck(Session.Get().CurrentCollectionId);
+                        deck.FaceImageURL=card.ArtUrl;
+                        CollectionsDao.UpdateDeck(deck);
+                    }
+                };
+                content.Children.Add(setFaceImageButton);
             }
             if(Session.Get().CurrentCollectionId==1)build.Flyout=BuildFlyout(card);
             build.Content=content;
@@ -127,21 +124,13 @@ public partial class CollectionViewModel : ViewModelBase{
         }
         else{
             if(SearchText==null||SearchText=="")return new List<Card>();
-            else if (Session.Get().CurrentCollectionId == 1){
-                return ScryfallCall.SearchCards(SearchText);
-            }
-            else{
-                return QueryInterpreter.Search(1,SearchText);
-            }
+            else if (Session.Get().CurrentCollectionId == 1)return ScryfallCall.SearchCards(SearchText);
+            else return QueryInterpreter.Search(1,SearchText);
         }
     }
     public void SetLegality(){
-        if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("DECK")){
-            Legality=CollectionsDao.GetDeck(Session.Get().CurrentCollectionId).IsLegal()?LegalDeckState:IllegalDeckState;
-        }
-        else{
-            Legality="";
-        }
+        if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("DECK"))Legality=CollectionsDao.GetDeck(Session.Get().CurrentCollectionId).IsLegal()?LegalDeckState:IllegalDeckState;
+        else Legality="";
     }
     public void ToggleAddMode(){
         AddMode=!AddMode;

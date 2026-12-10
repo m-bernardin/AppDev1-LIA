@@ -1,26 +1,23 @@
 using System;
 using System.Collections.Generic;
 using Microsoft.Data.Sqlite;
-
-public class CollectionsDao {
-    public static List<Binder> GetBinders()
-    {
+using Codex.Classes;
+namespace Codex.DAOs;
+public class CollectionsDao{
+    public static List<Binder> GetBinders(){
         using var connection= new SqliteConnection(Database.GetDBSource());
         connection.Open();
         using var get=connection.CreateCommand();
         get.CommandText="SELECT * FROM Collections WHERE type='BINDER';";
         using var reader=get.ExecuteReader();
         List<Binder> binders=new List<Binder>();
-        while (reader.Read())
-        {
+        while (reader.Read()){
             binders.Add(new Binder(reader.GetInt32(0),reader.GetString(2),reader.GetString(4)));
         }
         return binders;
     }
-    public static bool AddBinder(Binder binder)
-    {
-        try
-        {
+    public static bool AddBinder(Binder binder){
+        try{
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var add=connection.CreateCommand();
@@ -29,16 +26,13 @@ public class CollectionsDao {
             add.Parameters.AddWithValue("$imageUrl",binder.FaceImageURL);
             add.ExecuteNonQuery();
             return true;
-        }catch(SqliteException e)
-        {
+        }catch(SqliteException e){
             Console.WriteLine(e);
             return false;
         }
     }
-    public static bool RemoveCollection(int id)
-    {
-        try
-        {
+    public static bool RemoveCollection(int id){
+        try{
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var del=connection.CreateCommand();
@@ -46,16 +40,13 @@ public class CollectionsDao {
             del.Parameters.AddWithValue("$name",id);
             del.ExecuteNonQuery();
             return true;
-        }catch(SqliteException e)
-        {
+        }catch(SqliteException e){
             Console.WriteLine(e);
             return false;
         }
     }
-    public static bool UpdateBinder(Binder binder)
-    {
-        try
-        {
+    public static bool UpdateBinder(Binder binder){
+        try{
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var add=connection.CreateCommand();
@@ -65,22 +56,19 @@ public class CollectionsDao {
             add.Parameters.AddWithValue("$collectionId",binder.Id);
             add.ExecuteNonQuery();
             return true;
-        }catch(SqliteException e)
-        {
+        }catch(SqliteException e){
             Console.WriteLine(e);
             return false;
         }
     }
-    public static List<Deck> GetDecks()
-    {
+    public static List<Deck> GetDecks(){
         using var connection= new SqliteConnection(Database.GetDBSource());
         connection.Open();
         using var get=connection.CreateCommand();
         get.CommandText="SELECT * FROM Collections WHERE type='DECK';";
         using var reader=get.ExecuteReader();
         List<Deck> decks=new List<Deck>();
-        while (reader.Read())
-        {
+        while (reader.Read()){
             using var getFormat=connection.CreateCommand();
             getFormat.CommandText="SELECT * FROM Formats WHERE formatId=$formatId;";
             getFormat.Parameters.AddWithValue("$formatId",reader.GetInt32(1));
@@ -91,10 +79,8 @@ public class CollectionsDao {
         }
         return decks;
     }
-    public static bool AddDeck(Deck deck)
-    {
-        try
-        {
+    public static bool AddDeck(Deck deck){
+        try{
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var add=connection.CreateCommand();
@@ -104,16 +90,13 @@ public class CollectionsDao {
             add.Parameters.AddWithValue("$imageUrl",deck.FaceImageURL);
             add.ExecuteNonQuery();
             return true;
-        }catch(SqliteException e)
-        {
+        }catch(SqliteException e){
             Console.WriteLine(e);
             return false;
         }
     }
-    public static bool UpdateDeck(Deck deck)
-    {
-        try
-        {
+    public static bool UpdateDeck(Deck deck){
+        try{
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var add=connection.CreateCommand();
@@ -124,16 +107,13 @@ public class CollectionsDao {
             add.Parameters.AddWithValue("$collectionId",deck.Id);
             add.ExecuteNonQuery();
             return true;
-        }catch(SqliteException e)
-        {
+        }catch(SqliteException e){
             Console.WriteLine(e);
             return false;
         }
     }
-    public static bool AddCardToCollection(int cardId,int collectionId,bool premier)
-    {
-        try
-        {
+    public static bool AddCardToCollection(int cardId,int collectionId,bool premier){
+        try{
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var foreignKey=connection.CreateCommand();
@@ -146,16 +126,13 @@ public class CollectionsDao {
             add.Parameters.AddWithValue("$premier",premier);
             add.ExecuteNonQuery();
             return true;
-        }catch(SqliteException e)
-        {
+        }catch(SqliteException e){
             Console.WriteLine(e);
             return false;
         }
     }
-    public static bool RemoveCardFromCollection(int cardId,int collectionId)
-    {
-        try
-        {
+    public static bool RemoveCardFromCollection(int cardId,int collectionId){
+        try{
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var add=connection.CreateCommand();
@@ -164,16 +141,13 @@ public class CollectionsDao {
             add.Parameters.AddWithValue("$collectionId",collectionId);
             add.ExecuteNonQuery();
             return true;
-        }catch(SqliteException e)
-        {
+        }catch(SqliteException e){
             Console.WriteLine(e);
             return false;
         }
     }
-    public static bool UpdatePremier(Card card,CardCollection collection,bool premier)
-    {
-        try
-        {
+    public static bool UpdatePremier(Card card,CardCollection collection,bool premier){
+        try{
             using var connection= new SqliteConnection(Database.GetDBSource());
             connection.Open();
             using var add=connection.CreateCommand();
@@ -183,28 +157,24 @@ public class CollectionsDao {
             add.Parameters.AddWithValue("$premier",premier);
             add.ExecuteNonQuery();
             return true;
-        }catch(SqliteException e)
-        {
+        }catch(SqliteException e){
             Console.WriteLine(e);
             return false;
         }
     }
-    public static List<Format> GetAllFormats()
-    {
+    public static List<Format> GetAllFormats(){
         using var connection= new SqliteConnection(Database.GetDBSource());
         connection.Open();
         using var get=connection.CreateCommand();
         get.CommandText="SELECT * FROM Formats;";
         using var reader=get.ExecuteReader();
         List<Format> formats=new List<Format>();
-        while (reader.Read())
-        {
+        while (reader.Read()){
             formats.Add(new Format(reader.GetInt32(0),reader.GetString(1),reader.GetInt32(2),reader.GetBoolean(3),reader.GetBoolean(4),reader.GetBoolean(5),reader.GetInt32(6),reader.GetInt32(7)));
         }
         return formats;
     }
-    public static bool ContainsBanned(int collectionId,int formatId)
-    {
+    public static bool ContainsBanned(int collectionId,int formatId){
         using var connection= new SqliteConnection(Database.GetDBSource());
         connection.Open();
         using var get=connection.CreateCommand();
@@ -212,42 +182,36 @@ public class CollectionsDao {
         get.Parameters.AddWithValue("$collectionId",collectionId);
         get.Parameters.AddWithValue("$formatId",formatId);
         using var reader=get.ExecuteReader();
-        while (reader.Read())
-        {
+        while (reader.Read()){
             if(reader.GetInt32(0)>0)return true;
         }
         return false;
     }
-    public static string GetCollectionName(int collectionId)
-    {
+    public static string GetCollectionName(int collectionId){
         using var connection= new SqliteConnection(Database.GetDBSource());
         connection.Open();
         using var get=connection.CreateCommand();
         get.CommandText="SELECT name FROM Collections WHERE collectionId=$collectionId;";
         get.Parameters.AddWithValue("$collectionId",collectionId);
         using var reader=get.ExecuteReader();
-        while (reader.Read())
-        {
+        while (reader.Read()){
             return reader.GetString(0);
         }
         return "";
     }
-    public static string GetCollectionType(int collectionId)
-    {
+    public static string GetCollectionType(int collectionId){
         using var connection= new SqliteConnection(Database.GetDBSource());
         connection.Open();
         using var get=connection.CreateCommand();
         get.CommandText="SELECT type FROM Collections WHERE collectionId=$collectionId;";
         get.Parameters.AddWithValue("$collectionId",collectionId);
         using var reader=get.ExecuteReader();
-        while (reader.Read())
-        {
+        while (reader.Read()){
             return reader.GetString(0);
         }
         return "";
     }
-    public static Deck GetDeck(int deckId)
-    {
+    public static Deck GetDeck(int deckId){
         using var connection= new SqliteConnection(Database.GetDBSource());
         connection.Open();
         using var get=connection.CreateCommand();
@@ -266,8 +230,7 @@ public class CollectionsDao {
         }
         return null;
     }
-    public static void TogglePremiereCard(int collectionId,int cardId)
-    {
+    public static void TogglePremiereCard(int collectionId,int cardId){
         using var connection= new SqliteConnection(Database.GetDBSource());
         connection.Open();
         using var get=connection.CreateCommand();
@@ -284,16 +247,14 @@ public class CollectionsDao {
         update.Parameters.AddWithValue("$premier",!premier);
         update.ExecuteNonQuery();
     }
-    public static Binder GetBinder(int binderId)
-    {
+    public static Binder GetBinder(int binderId){
         using var connection= new SqliteConnection(Database.GetDBSource());
         connection.Open();
         using var get=connection.CreateCommand();
         get.CommandText="SELECT * FROM Collections WHERE collectionId=$binderId;";
         get.Parameters.AddWithValue("$binderId",binderId);
         using var reader=get.ExecuteReader();
-        while (reader.Read())
-        {
+        while (reader.Read()){
             return new Binder(reader.GetInt32(0),reader.GetString(2),reader.GetString(4));
         }
         return null;

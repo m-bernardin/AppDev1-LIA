@@ -1,7 +1,6 @@
+namespace Codex.Classes;
 using System;
 using System.Collections.Generic;
-using System.Security.Cryptography.X509Certificates;
-
 public class Card{
     public int Id{get;set;}
     public int DateAdded{get;set;}
@@ -50,9 +49,9 @@ public class Card{
         LastKnownPrice=lastKnownPrice;
         FlavourText=flavourText;
         Bans=bans;
-        ColourIdentity=findColours();
+        ColourIdentity=FindColours();
     }
-    private List<Colours>findColours(){
+    private List<Colours>FindColours(){
         List<Colours> colours=new List<Colours>();
         if(ManaCost.Contains("{G}")||OracleText.Contains("{G}"))colours.Add(Colours.GREEN);
         if(ManaCost.Contains("{R}")||OracleText.Contains("{R}"))colours.Add(Colours.RED);

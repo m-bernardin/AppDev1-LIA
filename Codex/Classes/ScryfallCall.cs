@@ -3,38 +3,31 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text.Json;
-using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using RestSharp;
 namespace Codex.Classes;
-public class ScryfallCall
-{
-    public static List<Card> SearchCards(string query)
-    {
+public class ScryfallCall{
+    public static List<Card> SearchCards(string query){
         var client=new RestClient("https://api.scryfall.com");
         var request=new RestRequest("cards/search");
         request.AddParameter("q",query);
         var response=client.Execute(request);
-        if (response.StatusCode == System.Net.HttpStatusCode.OK)
-        {
+        if (response.StatusCode == System.Net.HttpStatusCode.OK){
             return ConvertFromJSON(response.Content);       
         }
         return new List<Card>();
     }
-    public static Card CardNamed(string query)
-    {
+    public static Card CardNamed(string query){
         var client=new RestClient("https://api.scryfall.com");
         var request=new RestRequest("cards/named");
         request.AddParameter("exact",query);
         var response=client.Execute(request);
-        if (response.StatusCode == System.Net.HttpStatusCode.OK)
-        {
+        if (response.StatusCode == System.Net.HttpStatusCode.OK){
             return ConvertCardFromJSON(response.Content);       
         }
         return null;
     }
-    private static Card ConvertCardFromJSON(string json)
-    {
+    private static Card ConvertCardFromJSON(string json){
         ScryfallCard card=JsonSerializer.Deserialize<ScryfallCard>(json);
             int toughness=card.Power!=null&&card.Power!="*"&&card.Power!="X"?int.Parse(card.Power):-1;
             int power=card.Toughness!=null&&card.Toughness!="*"&&card.Toughness!="X"?int.Parse(card.Toughness):-1;
@@ -52,12 +45,10 @@ public class ScryfallCall
             return new Card(0,0,Double.Parse(card.Prices.USD,CultureInfo.InvariantCulture),card.Id,card.Name,card.ManaCost,pngUrl,card.OracleText,power,toughness,
             card.TypeLine,"",card.SetCode,card.CollectorCode,Double.Parse(card.Prices.USD,CultureInfo.InvariantCulture),card.FlavorText,bans);
     }
-    private static List<Card> ConvertFromJSON(string json)
-    {
+    private static List<Card> ConvertFromJSON(string json){
         ScryfallList list=JsonSerializer.Deserialize<ScryfallList>(json);
         List<Card> cards=new List<Card>();
-        foreach (ScryfallCard card in list.Data)
-        {
+        foreach (ScryfallCard card in list.Data){
             int toughness=card.Power!=null&&card.Power!="*"&&card.Power!="X"?int.Parse(card.Power):-1;
             int power=card.Toughness!=null&&card.Toughness!="*"&&card.Toughness!="X"?int.Parse(card.Toughness):-1;
             if(card.Prices.USD==null)card.Prices.USD="0.0";
@@ -76,13 +67,11 @@ public class ScryfallCall
         }
         return cards;
     }
-    private class ScryfallList
-    {
+    private class ScryfallList{
         [JsonPropertyName("data")]
         public List<ScryfallCard> Data{get;set;}
     }
-    private class ScryfallCard
-    {
+    private class ScryfallCard{
         [JsonPropertyName("id")]
         public string Id{get;set;}
         [JsonPropertyName("name")]
@@ -110,8 +99,7 @@ public class ScryfallCall
         [JsonPropertyName("legalities")]
         public ScryfallLegality Legalities{get;set;}
     }
-    private class ScryfallPrice
-    {
+    private class ScryfallPrice{
         [JsonPropertyName("usd")]
         public string USD{get;set;}
         [JsonPropertyName("usd_foil")]
@@ -121,8 +109,7 @@ public class ScryfallCall
         [JsonPropertyName("tix")]
         public string TIX{get;set;}
     }
-    private class ScryfallImageUris
-    {
+    private class ScryfallImageUris{
         [JsonPropertyName("small")]
         public string Small{get;set;}
         [JsonPropertyName("normal")]
@@ -136,8 +123,7 @@ public class ScryfallCall
         [JsonPropertyName("border_crop")]
         public string BorderCrop{get;set;}
     }
-    private class ScryfallLegality
-    {
+    private class ScryfallLegality{
         [JsonPropertyName("standard")]
         public string Standard{get;set;}
         [JsonPropertyName("future")]

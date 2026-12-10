@@ -1,15 +1,10 @@
 using System;
-using System.Security.Cryptography.X509Certificates;
-using Avalonia.Controls;
 using Microsoft.Data.Sqlite;
-
-public class Database
-{
+namespace Codex.DAOs;
+public class Database{
     private static string source="Data Source=Codex.db";
-    public static void Initialize()
-    {
-        try
-        {
+    public static void Initialize(){
+        try{
             using var connection=new SqliteConnection(source);
             connection.Open();
             using var createFormat=connection.CreateCommand();
@@ -100,40 +95,31 @@ public class Database
             """;
             createLinks.ExecuteNonQuery();
             //SAddDefaults();
-        }catch(SqliteException e)
-        {
+        }catch(SqliteException e){
             Console.WriteLine(e);
         }
     }
-    private static void AddDefaults()
-    {
-        try
-        {
+    private static void AddDefaults(){
+        try{
             using var connection=new SqliteConnection(source);
             connection.Open();
             using var addFormat=connection.CreateCommand();
             addFormat.CommandText="INSERT INTO Formats(name,deckSize,enforceColourIdentity,strictSize,premierCard,maxPremiers,minPremiers) VALUES('commander',100,true,true,true,1,1),('standard',60,false,false,false,0,0),('modern',60,false,false,false,0,0);";
             addFormat.ExecuteNonQuery();
-        }
-        catch (SqliteException e)
-        {
+        }catch (SqliteException e){
             Console.WriteLine(e);
         }
-        try
-        {
+        try{
             using var connection=new SqliteConnection(source);
             connection.Open();
             using var addCollections=connection.CreateCommand();
             addCollections.CommandText="INSERT INTO Collections(name,type,imageUrl) VALUES('Collection','BINDER',''),('Wishlist','BINDER','')";
             addCollections.ExecuteNonQuery();
-        }
-        catch (SqliteException e)
-        {
+        }catch (SqliteException e){
             Console.WriteLine(e);
         }
     }
-    public static string GetDBSource()
-    {
+    public static string GetDBSource(){
         return source;
     }
 }

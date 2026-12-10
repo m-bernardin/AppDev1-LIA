@@ -1,10 +1,9 @@
 using System;
 using System.Threading;
-using Codex.Classes;
-
+namespace Codex.Classes;
 public class UpdatePrice{
     public static void UpdateCardPrices(){
-        foreach(Card card in CardDao.GetCardsInCollection(1)){
+        foreach(Codex.Classes.Card card in CardDao.GetCardsInCollection(1)){
             Thread.Sleep(750);
             Card updatedCard=ScryfallCall.CardNamed(card.Name);
             Console.WriteLine($"Updating price for {card.Name} from {card.LastKnownPrice:C} to {updatedCard.LastKnownPrice:C}");

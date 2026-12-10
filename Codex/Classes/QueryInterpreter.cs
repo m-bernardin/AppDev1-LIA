@@ -1,3 +1,4 @@
+namespace Codex.Classes;
 using System;
 using System.Collections.Generic;
 
