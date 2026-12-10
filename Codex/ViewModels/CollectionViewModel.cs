@@ -28,20 +28,22 @@ public partial class CollectionViewModel : ViewModelBase{
     public List<Button> BuildCards(List<Card> cards){
         List<Button> boxes=new List<Button>();
         foreach(Card card in cards){
-            Button build=new Button{Width=200,Height=450,Margin=new Avalonia.Thickness(5),Padding=new Avalonia.Thickness(4)};
+            Button build=new Button();
+            build.Classes.Add("card");
             StackPanel content=new StackPanel();
-            Image image=new Image{Width=150,Height=300,HorizontalAlignment=HorizontalAlignment.Center};
+            Image image=new Image();
+            image.Classes.Add("cardImage");
             AsyncImageLoader.ImageLoader.SetSource(image,card.ArtUrl);
-            TextBlock title=new TextBlock{TextAlignment=TextAlignment.Center,TextWrapping=TextWrapping.Wrap};
+            TextBlock title=new TextBlock();
+            title.Classes.Add("cardTitle");
             title.Text=card.Name;
             content.Children.Add(image);
             content.Children.Add(title);
             if (AddMode){
                 Button addButton = new Button{
                     Content = AddCardButtonText,
-                    HorizontalAlignment = HorizontalAlignment.Center,
-                    Margin = new Avalonia.Thickness(0, 5, 0, 0)
                 };
+                addButton.Classes.Add("modifyButton");
                 addButton.Click += (_, _) =>{
                     if(Session.Get().CurrentCollectionId==1||Session.Get().CurrentCollectionId==2){
                         CardDao.AddCard(card);
@@ -54,20 +56,25 @@ public partial class CollectionViewModel : ViewModelBase{
             else{
                 Button removeButton = new Button{
                     Content = RemoveButtonText,
-                    HorizontalAlignment = HorizontalAlignment.Center,
-                    Margin = new Avalonia.Thickness(0, 5, 0, 0)
                 };
+                removeButton.Classes.Add("modifyButton");
                 removeButton.Click += (_, _) => CollectionsDao.RemoveCardFromCollection(card.Id, Session.Get().CurrentCollectionId);
                 content.Children.Add(removeButton);
             }
             if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("DECK")){
-                Button premierButton=new Button{Content=PremierToggleText,HorizontalAlignment=HorizontalAlignment.Center,Margin=new Avalonia.Thickness(0,5,0,0)};
+                Button premierButton=new Button{
+                    Content=PremierToggleText,
+                };
+                premierButton.Classes.Add("modifyButton");
                 premierButton.Click+=(_,_)=>CollectionsDao.TogglePremiereCard(Session.Get().CurrentCollectionId,card.Id);
                 content.Children.Add(premierButton);
             }
             if (Session.Get().CurrentCollectionId != 1)
             {
-                Button setFaceImageButton=new Button{Content=SetFaceImageButtonText,HorizontalAlignment=HorizontalAlignment.Center,Margin=new Avalonia.Thickness(0,5,0,0)};
+                Button setFaceImageButton=new Button{
+                    Content=SetFaceImageButtonText,
+                };
+                setFaceImageButton.Classes.Add("modifyButton");
             setFaceImageButton.Click += (_, _) =>
             {
                 if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("BINDER"))
