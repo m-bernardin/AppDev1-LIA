@@ -23,7 +23,19 @@ Additionally, ***Codex*** leverages the powerful *Scryfall* MTG search engine fo
 - Card wishlist tracking
 
 ## Interface Guide
-
-### The Home Page
-
-### The Collection Page
+### Main window
+- Clicking on card collection items opens them in a new window
+- Clicking "add deck" or "add binder" will allow the user to enter a name and optionally a deck format for the new collection
+- The refresh icon loads these changes
+- The hand of cards icon loads the user's owned cards
+- The shopping cart icon loads the users wishlist
+- The cog icon allows for language switching
+- The moneybag icon fetches the current prices of all cards, but this is very slow due to API call limits.
+### Collection view
+- "Add Card" allows the user to toggle between viewing and adding cards to the collection
+- Cards to be added are searched from Scryfall for Collection and Wishlist, and from collection for other Binders and Decks
+- The search bar allows to input either the name, t: followed by the card type or o: followed by rules text
+-In the collection view, you can input a path to a csv file of cards, which will then be fetched from Scryfall
+- For decks, there is a label that indicates if they are legal in the specific format
+- Set face image sets this card as the face of the collection
+- Set premier sets this card as a special category of card for its chosen deck format
