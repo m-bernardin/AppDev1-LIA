@@ -50,10 +50,10 @@ public partial class MainViewModel : ViewModelBase{
                 Command=LoadCollectionCommand,
                 CommandParameter=collection.Id.ToString()
             };
-            build.Classes.Add("collectionBox");
+            build.Classes.Add("card");
             StackPanel content=new StackPanel();
             Image image=new Image();
-            image.Classes.Add("coverImage");
+            image.Classes.Add("cardImage");
             AsyncImageLoader.ImageLoader.SetSource(image,collection.FaceImageURL);
             TextBlock title=new TextBlock();
             title.Classes.Add("deckTitle");

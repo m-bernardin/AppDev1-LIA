@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using Codex.Classes;
-
+namespace Codex;
 public class Session{
     private static Session instance;
     public static List<Card> OpenCards{get;set;}
