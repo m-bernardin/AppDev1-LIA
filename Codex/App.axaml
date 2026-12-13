@@ -12,4 +12,49 @@
     <Application.Styles>
         <FluentTheme />
     </Application.Styles>
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary>
+                    <FontFamily x:Key="Quattrocento">
+                        avares://Codex/Assets/Quattrocento#Quattrocento
+                    </FontFamily>
+                </ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <Style Selector="TextBlock.deckTitle">
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style Selector="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource Quattrocento}"/>
+        </Style>
+        <Style Selector="TextBlock.title">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="35"/>
+        </Style>
+        <Style Selector="Button.card">
+            <Setter Property="Width" Value="200"/>
+            <Setter Property="MinHeight" Value="350"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="4"/>
+        </Style>
+        <Style Selector="Image.cardImage">
+            <Setter Property="Width" Value="150"/>
+            <Setter Property="Height" Value="300"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="TextBlock.cardTitle">
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style Selector="Button.modifyButton">
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0 5 0 0"/>
+        </Style>
+    </Application.Styles>
 </Application>

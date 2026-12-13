@@ -14,35 +14,6 @@
     <Design.DataContext>
         <vm:MainViewModel/>
     </Design.DataContext>
-    <Window.Styles>
-        <Style Selector="Image.coverImage">
-            <Setter Property="Width" Value="300"/>
-            <Setter Property="Height" Value="300"/>
-            <Setter Property="HorizontalAlignment" Value="Center"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-        </Style>
-        <Style Selector="Button.collectionBox">
-            <Setter Property="Width" Value="300"/>
-            <Setter Property="Height" Value="350"/>
-            <Setter Property="Margin" Value="5"/> 
-            <Setter Property="Padding" Value="5"/> 
-        </Style>
-        <Style Selector="TextBlock.deckTitle">
-            <Setter Property="TextAlignment" Value="Center"/>
-            <Setter Property="TextWrapping" Value="Wrap"/>
-        </Style>
-        <Style Selector="TextBlock">
-            <Setter Property="FontFamily" Value="avares://Assets/Quattrocento/Quattrocento"/>
-        </Style>
-        <Style Selector="TextBlock.title">
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="FontSize" Value="35"/>
-        </Style>
-        <Style Selector="TextBlock.addButtonTextBlock">
-            <Setter Property="HorizontalAlignment" Value="Center"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-        </Style>
-    </Window.Styles>
     <ScrollViewer>
         <StackPanel>
             <DockPanel x:Name="headerPanel">
