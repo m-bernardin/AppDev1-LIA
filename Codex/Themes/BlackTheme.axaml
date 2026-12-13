@@ -1,0 +1,9 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <SolidColorBrush x:Key="palleteLight" Color="#7C72A0"/>
+    <SolidColorBrush x:Key="palleteMedium" Color="#50455A"/>
+    <SolidColorBrush x:Key="palleteHeavy" Color="#2C2628"/>
+
+</ResourceDictionary>
