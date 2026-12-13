@@ -7,6 +7,9 @@ using Avalonia.Data;
 using Codex.Views;
 using CommunityToolkit.Mvvm.Input;
 using System.Globalization;
+using Codex.Classes;
+using Codex.DAOs;
+using Codex.Lang;
 
 namespace Codex.ViewModels;
 
@@ -70,9 +73,9 @@ public partial class MainViewModel : ViewModelBase{
         TextBox nameBox=new TextBox();
         Button addButton=new Button();
         TextBlock addButtonContent=new TextBlock();
-        nameBox.PlaceholderText=PlaceholderLabel;
+        nameBox.Bind(TextBox.PlaceholderTextProperty,new Binding(nameof(PlaceholderLabel)));
         nameBox.Text="";
-        nameLabelContent.Text=NamePromptLabel;
+        nameLabelContent.Bind(TextBlock.TextProperty,new Binding(nameof(NamePromptLabel)));
         nameLabel.Content=nameLabelContent;
         nameLabel.Target=nameBox;
         content.Children.Add(nameLabel);
@@ -81,13 +84,13 @@ public partial class MainViewModel : ViewModelBase{
             ComboBox formatPicker=new ComboBox();
             List<Format> formats=CollectionsDao.GetAllFormats();
             formatPicker.ItemsSource=formats;
-            formatPicker.PlaceholderText=AddFormatPromptLabel;
+            formatPicker.Bind(ComboBox.PlaceholderTextProperty,new Binding(nameof(AddFormatPromptLabel)));
             formatPicker.SelectionChanged+=(sender,args)=>{
                 Format=(Format)formatPicker.SelectedItem;
             };
             content.Children.Add(formatPicker);
         }
-        addButtonContent.Text=AddConfirmLabel;
+        addButtonContent.Bind(TextBlock.TextProperty,new Binding(nameof(AddBinderButtonLabel)));
         addButton.Content=addButtonContent;
         addButton.Click+=(sender, args) =>{
             if(nameBox.Text!=""){
@@ -148,7 +151,6 @@ public partial class MainViewModel : ViewModelBase{
         SwitchLang(new CultureInfo("es"));
     }
     private void SwitchLang(CultureInfo culture){
-        Console.WriteLine("Switching to "+culture.Name);
         Localization.SwitchCulture(culture);
         OnPropertyChanged(nameof(BinderLabel));
         OnPropertyChanged(nameof(DecksLabel));

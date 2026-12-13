@@ -65,4 +65,10 @@
   <data name="Collection.premierToggle">
     <value>Alternar Primer Ministro</value>
   </data>
+  <data name="Collection.importCSV">
+    <value>Importar CSV</value>
+  </data>
+  <data name="Collection.CSVPlaceholder">
+    <value>Pega el CSV aquí...</value>
+  </data>
 </root>

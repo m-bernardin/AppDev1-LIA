@@ -1,5 +1,6 @@
 using System;
 using System.Threading;
+using Codex.DAOs;
 namespace Codex.Classes;
 public class UpdatePrice{
     public static void UpdateCardPrices(){

@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using Codex.Classes;
+using Codex.DAOs;
 using Microsoft.VisualBasic.FileIO;
 
 public class FileHandler{

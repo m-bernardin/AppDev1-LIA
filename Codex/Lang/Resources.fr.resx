@@ -65,4 +65,10 @@
   <data name="Collection.premierToggle">
     <value>Basculer comme Premier</value>
   </data>
+  <data name="Collection.importCSV">
+    <value>Importer un fichier CSV</value>
+  </data>
+  <data name="Collection.CSVPlaceholder">
+    <value>Coller le fichier ici...</value>
+  </data>
 </root>

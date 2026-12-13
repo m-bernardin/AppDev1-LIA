@@ -1,6 +1,7 @@
 namespace Codex.Classes;
 using System;
 using System.Collections.Generic;
+using Codex.DAOs;
 
 public class QueryInterpreter{
     public static List<Card> Search(int id,string search){

@@ -65,4 +65,10 @@
   <data name="Collection.premierToggle">
     <value>Toggle Premier</value>
   </data>
+  <data name="Collection.importCSV">
+    <value>Import CSV</value>
+  </data>
+  <data name="Collection.CSVPlaceholder">
+    <value>Paste CSV here...</value>
+  </data>
 </root>

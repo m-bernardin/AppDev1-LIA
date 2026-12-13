@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Codex.Classes;
 
 public class Session{
     private static Session instance;
@@ -7,7 +8,7 @@ public class Session{
         if(instance==null)instance=new Session();
         return instance;
     }
-    private Session(){Get();}
+    private Session(){}
     public int CurrentCollectionId{get; set;}
     public int CurrentCollectionType{get; set;}
 }

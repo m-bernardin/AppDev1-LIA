@@ -45,7 +45,7 @@
     <StackPanel>
         <TextBlock x:Name="titleLabel" Text="collectionName" Classes="title"/>
         <WrapPanel x:Name="menuPanel">
-            <Button x:Name="addButton" Content="_Add Cards" Click="ToggleAddMode"/>
+            <Button x:Name="addButton" Content="{Binding AddCardButtonText}" Click="ToggleAddMode"/>
             <TextBox x:Name="searchBox" TextAlignment="Center" Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="t:book o:spell t:creature" LostFocus="FinishEnter" />
             <!--
             <Button x:Name="infoButton">
@@ -56,8 +56,8 @@
             </Button>
             -->
             <Label x:Name="legalityLabel" Content="{Binding Legality}"/>
-            <TextBox x:Name="importBox" TextAlignment="Center" Text="{Binding ImportText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Paste CSV here..." IsVisible="{Binding CanImportFiles}"/>
-            <Button Content="Import CSV"
+            <TextBox x:Name="importBox" TextAlignment="Center" Text="{Binding ImportText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="{Binding ImportCSVPlaceholderText}" IsVisible="{Binding CanImportFiles}"/>
+            <Button Content="{Binding ImportCSVText}"
             IsVisible="{Binding CanImportFiles}"
             Click="ImportCsv"/>
         </WrapPanel>

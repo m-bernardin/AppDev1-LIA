@@ -1,5 +1,6 @@
 namespace Codex.Classes;
 using System.Collections.Generic;
+using Codex.DAOs;
 
 public class Deck : CardCollection{
     public Deck(int id, string name, string faceImageURL,Format playFormat) : base(id, name, faceImageURL){

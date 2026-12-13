@@ -26,6 +26,8 @@ public partial class CollectionViewModel : ViewModelBase{
     public string LegalDeckState => Localization["Collection.legalDeckState"];
     public string IllegalDeckState => Localization["Collection.illegalDeckState"];
     public string PremierToggleText => Localization["Collection.premierToggle"];
+    public string ImportCSVText => Localization["Collection.importCSV"];
+    public string ImportCSVPlaceholderText => Localization["Collection.CSVPlaceholder"];
     public bool CanImportFiles => Session.Get().CurrentCollectionId == 1;
     public List<Button> BuildCards(List<Card> cards){
         List<Button> boxes=new List<Button>();
