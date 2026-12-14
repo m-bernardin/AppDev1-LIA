@@ -9,18 +9,19 @@ public partial class MainWindow : Window{
     private MainViewModel vm;
     public MainWindow(){
         InitializeComponent();
-        this.DataContext=new MainViewModel();
+        this.DataContext=new MainViewModel(this);
         vm=(MainViewModel)this.DataContext;
         LoadBinders();
         LoadDecks();
     }
     private void LoadCollection(List<Button> collectionButtons,Panel panel){
+        panel.Children.Clear();
         foreach(Button collectionButton in collectionButtons)panel.Children.Add(collectionButton);
     }
-    private void LoadBinders(){
+    public void LoadBinders(){
         LoadCollection(vm.BuildBinders(),bindersPanel);
     }
-    private void LoadDecks(){
+    public void LoadDecks(){
         LoadCollection(vm.BuildDecks(),decksPanel);
     }
     private void Refresh(object sender, Avalonia.Interactivity.RoutedEventArgs e){

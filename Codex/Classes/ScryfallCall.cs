@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
 using RestSharp;
 namespace Codex.Classes;
 public class ScryfallCall{
@@ -29,8 +30,8 @@ public class ScryfallCall{
     }
     private static Card ConvertCardFromJSON(string json){
         ScryfallCard card=JsonSerializer.Deserialize<ScryfallCard>(json);
-            int toughness=card.Power!=null&&card.Power!="*"&&card.Power!="X"?int.Parse(card.Power):-1;
-            int power=card.Toughness!=null&&card.Toughness!="*"&&card.Toughness!="X"?int.Parse(card.Toughness):-1;
+            int toughness=card.Power!=null&&Regex.IsMatch(card.Power,"^[0-9]+$")?int.Parse(card.Power):-1;
+            int power=card.Toughness!=null&&Regex.IsMatch(card.Toughness,"^[0-9]+$")?int.Parse(card.Toughness):-1;
             if(card.Prices.USD==null)card.Prices.USD="0.0";
             if(card.ManaCost==null) card.ManaCost="";
             if(card.OracleText==null)card.OracleText="";
@@ -49,8 +50,8 @@ public class ScryfallCall{
         ScryfallList list=JsonSerializer.Deserialize<ScryfallList>(json);
         List<Card> cards=new List<Card>();
         foreach (ScryfallCard card in list.Data){
-            int toughness=card.Power!=null&&card.Power!="*"&&card.Power!="X"?int.Parse(card.Power):-1;
-            int power=card.Toughness!=null&&card.Toughness!="*"&&card.Toughness!="X"?int.Parse(card.Toughness):-1;
+            int toughness=card.Power!=null&&Regex.IsMatch(card.Power,"^[0-9]+$")?int.Parse(card.Power):-1;
+            int power=card.Toughness!=null&&Regex.IsMatch(card.Toughness,"^[0-9]+$")?int.Parse(card.Toughness):-1;
             if(card.Prices.USD==null)card.Prices.USD="0.0";
             if(card.ManaCost==null) card.ManaCost="";
             if(card.OracleText==null)card.OracleText="";
