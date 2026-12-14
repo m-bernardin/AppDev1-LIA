@@ -75,7 +75,7 @@
                             </MenuItem>
                             <MenuItem x:Name="blackItem" ToggleType="Radio" GroupName="Theme" Command="{Binding BlackThemeCommand}">
                                 <MenuItem.Header>
-                                    <TextBlock Classes="ManaSymbol"></TextBlock>
+                                    <TextBlock Classes="ManaSymbol"></TextBlock>
                                 </MenuItem.Header>
                             </MenuItem>
                             <MenuItem x:Name="redItem" ToggleType="Radio" GroupName="Theme" Command="{Binding RedThemeCommand}">

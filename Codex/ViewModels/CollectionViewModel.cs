@@ -54,16 +54,9 @@ public partial class CollectionViewModel : ViewModelBase{
             content.Children.Add(image);
             content.Children.Add(title);
             if (AddMode){
-<<<<<<< HEAD
-                Button addButton = new Button();
-                TextBlock addButtonText=new TextBlock{
-                    Text=AddCardButtonText
-=======
                 Button addButton = new Button{
                     Content = AddToCOllectionText,
->>>>>>> dcd287faf207c945f0408aed30e1b2043e86841f
                 };
-                addButton.Content=addButtonText;
                 addButton.Classes.Add("modifyButton");
                 addButton.Click += (_, _) =>{
                     if(Session.Get().CurrentCollectionId==1||Session.Get().CurrentCollectionId==2){
