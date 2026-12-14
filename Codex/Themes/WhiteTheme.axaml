@@ -3,7 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     
     <SolidColorBrush x:Key="palleteLight" Color="#FCF0BE"/>
-    <SolidColorBrush x:Key="palleteMedium" Color="#C2C494"/>
+    <SolidColorBrush x:Key="palleteMedium" Color="#ADB06F"/>
     <SolidColorBrush x:Key="palleteHeavy" Color="#878669"/>
 
 </ResourceDictionary>
