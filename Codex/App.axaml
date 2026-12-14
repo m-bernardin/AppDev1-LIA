@@ -2,7 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Codex.App"
              xmlns:local="using:Codex"
-             RequestedThemeVariant="Default">
+             RequestedThemeVariant="{x:Static local:AppThemes.BlackTheme}">
              <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
 
     <Application.DataTemplates>
@@ -22,20 +22,66 @@
                     </FontFamily>
                 </ResourceDictionary>
             </ResourceDictionary.MergedDictionaries>
+
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="{x:Static local:AppThemes.WhiteTheme}">
+                    <ResourceDictionary.MergedDictionaries>
+                        <ResourceInclude Source="avares://Codex/Themes/WhiteTheme.axaml"/>
+                    </ResourceDictionary.MergedDictionaries>
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="{x:Static local:AppThemes.BlueTheme}">
+                    <ResourceDictionary.MergedDictionaries>
+                        <ResourceInclude Source="avares://Codex/Themes/BlueTheme.axaml"/>
+                    </ResourceDictionary.MergedDictionaries>
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="{x:Static local:AppThemes.BlackTheme}">
+                    <ResourceDictionary.MergedDictionaries>
+                        <ResourceInclude Source="avares://Codex/Themes/BlackTheme.axaml"/>
+                    </ResourceDictionary.MergedDictionaries>
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="{x:Static local:AppThemes.RedTheme}">
+                    <ResourceDictionary.MergedDictionaries>
+                        <ResourceInclude Source="avares://Codex/Themes/RedTheme.axaml"/>
+                    </ResourceDictionary.MergedDictionaries>
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="{x:Static local:AppThemes.GreenTheme}">
+                    <ResourceDictionary.MergedDictionaries>
+                        <ResourceInclude Source="avares://Codex/Themes/GreenTheme.axaml"/>
+                    </ResourceDictionary.MergedDictionaries>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
         </ResourceDictionary>
     </Application.Resources>
 
     <Application.Styles>
+        <Style Selector="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource Quattrocento}"/>
+            <Setter Property="Foreground" Value="{DynamicResource palleteLight}"/>
+        </Style>
         <Style Selector="TextBlock.deckTitle">
             <Setter Property="TextAlignment" Value="Center"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
-        <Style Selector="TextBlock">
-            <Setter Property="FontFamily" Value="{StaticResource Quattrocento}"/>
-        </Style>
         <Style Selector="TextBlock.title">
             <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="FontSize" Value="35"/>
+        </Style>
+        <Style Selector="TextBlock.cardTitle">
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="Background" Value="{DynamicResource palleteMedium}"/>
+            <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource palleteLight}"/>
+            </Style>
+            <Style Selector="^:pointerover TextBlock">
+                <Setter Property="Foreground" Value="{DynamicResource palleteMedium}"/>
+            </Style>
         </Style>
         <Style Selector="Button.card">
             <Setter Property="Width" Value="200"/>
@@ -43,18 +89,17 @@
             <Setter Property="Margin" Value="5"/>
             <Setter Property="Padding" Value="4"/>
         </Style>
+        <Style Selector="Button.modifyButton">
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0 5 0 0"/>
+        </Style>
         <Style Selector="Image.cardImage">
             <Setter Property="Width" Value="150"/>
             <Setter Property="Height" Value="300"/>
             <Setter Property="HorizontalAlignment" Value="Center"/>
         </Style>
-        <Style Selector="TextBlock.cardTitle">
-            <Setter Property="TextAlignment" Value="Center"/>
-            <Setter Property="TextWrapping" Value="Wrap"/>
-        </Style>
-        <Style Selector="Button.modifyButton">
-            <Setter Property="HorizontalAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="0 5 0 0"/>
+        <Style Selector="ScrollViewer">
+            <Setter Property="Background" Value="{DynamicResource palleteHeavy}"/>
         </Style>
     </Application.Styles>
 </Application>
