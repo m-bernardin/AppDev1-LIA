@@ -94,7 +94,7 @@ public class Database{
 
             """;
             createLinks.ExecuteNonQuery();
-            //SAddDefaults();
+            AddDefaults();
         }catch(SqliteException e){
             Console.WriteLine(e);
         }
@@ -113,7 +113,7 @@ public class Database{
             using var connection=new SqliteConnection(source);
             connection.Open();
             using var addCollections=connection.CreateCommand();
-            addCollections.CommandText="INSERT INTO Collections(name,type,imageUrl) VALUES('Collection','BINDER',''),('Wishlist','BINDER','')";
+            addCollections.CommandText="INSERT INTO Collections(collectionId,name,type,imageUrl) VALUES(1,'Collection','BINDER',''),(2,'Wishlist','BINDER','')";
             addCollections.ExecuteNonQuery();
         }catch (SqliteException e){
             Console.WriteLine(e);

@@ -80,7 +80,7 @@ public partial class CollectionViewModel : ViewModelBase{
                 };
                 content.Children.Add(removeButton);
             }
-            if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("DECK")){
+            if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("DECK")&&!AddMode){
                 Button premierButton=new Button();
                 TextBlock premierButtonText=new TextBlock{
                     Text=PremierToggleText
@@ -94,7 +94,7 @@ public partial class CollectionViewModel : ViewModelBase{
                 content.Children.Add(premierButton);
                 if(CollectionsDao.IsPremier(card.Id,Session.Get().CurrentCollectionId)) build.Classes.Add("premier");
             }
-            if (Session.Get().CurrentCollectionId != 1&&Session.Get().CurrentCollectionId != 2){
+            if (Session.Get().CurrentCollectionId != 1&&Session.Get().CurrentCollectionId != 2 &&!AddMode){
                 Button setFaceImageButton=new Button();
                 TextBlock setFaceImageButtonText=new TextBlock{
                     Text=SetFaceImageButtonText
@@ -157,7 +157,6 @@ public partial class CollectionViewModel : ViewModelBase{
         return build;
     }
     public List<Card> GetCards(){
-        Console.WriteLine(SearchText);
         if (AddMode == false){
             if(SearchText==null||SearchText=="")return CardDao.GetCardsInCollection(Session.Get().CurrentCollectionId);
             else return QueryInterpreter.Search(Session.Get().CurrentCollectionId,SearchText);
