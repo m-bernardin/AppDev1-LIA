@@ -161,6 +161,25 @@ public partial class MainViewModel : ViewModelBase{
         OnPropertyChanged(nameof(AddFormatPromptLabel));
         OnPropertyChanged(nameof(AddConfirmLabel));
         OnPropertyChanged(nameof(PlaceholderLabel));
-        
+    }
+    [RelayCommand]
+    public void WhiteTheme(){
+        Application.Current!.RequestedThemeVariant=AppThemes.WhiteTheme;
+    }
+    [RelayCommand]
+    public void BlueTheme(){
+        Application.Current!.RequestedThemeVariant=AppThemes.BlueTheme;
+    }
+    [RelayCommand]
+    public void BlackTheme(){
+        Application.Current!.RequestedThemeVariant=AppThemes.BlackTheme;
+    }
+    [RelayCommand]
+    public void RedTheme(){
+        Application.Current!.RequestedThemeVariant=AppThemes.RedTheme;
+    }
+    [RelayCommand]
+    public void GreenTheme(){
+        Application.Current!.RequestedThemeVariant=AppThemes.GreenTheme;
     }
 }

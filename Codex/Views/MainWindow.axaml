@@ -19,18 +19,82 @@
             <DockPanel x:Name="headerPanel">
                 <TextBlock Text="Codex" DockPanel.Dock="Left" x:Name="titleBlock" Classes="title"/>
                 <Menu DockPanel.Dock="Right" x:Name="navMenu">
-                    <MenuItem x:Name="collectionItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="󰘹" Command="{Binding LoadCollectionCommand}" CommandParameter="1"/>
-                    <MenuItem x:Name="wishlistItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="󱣠" Command="{Binding LoadCollectionCommand}" CommandParameter="2"/>
-                    <MenuItem x:Name="refreshItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="" Click="Refresh"/>
-                    <MenuItem x:Name="settingsItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="">
-                
-                        <MenuItem x:Name="langItem" Header="󰗊">
-                            <MenuItem x:Name="enItem" ToggleType="Radio" GroupName="lang" Header="English" Command="{Binding EnableEnCommand}"/>
-                            <MenuItem x:Name="frItem" ToggleType="Radio" GroupName="lang" Header="Français" Command="{Binding EnableFrCommand}"/>
-                            <MenuItem x:Name="esItem" ToggleType="Radio" GroupName="lang" Header="Español" Command="{Binding EnableEsCommand}"/>
+                    <MenuItem x:Name="collectionItem" Command="{Binding LoadCollectionCommand}" CommandParameter="1">
+                        <MenuItem.Header>
+                            <TextBlock Classes="NerdFont">󰘹</TextBlock>
+                        </MenuItem.Header>
+                    </MenuItem>
+                    <MenuItem x:Name="wishlistItem" Command="{Binding LoadCollectionCommand}" CommandParameter="2">
+                        <MenuItem.Header>
+                            <TextBlock Classes="NerdFont">󱣠</TextBlock>
+                        </MenuItem.Header>
+                    </MenuItem>
+                    <!--TODO make it bound-->
+                    <MenuItem x:Name="refreshItem" Click="Refresh">
+                        <MenuItem.Header>
+                            <TextBlock Classes="NerdFont"></TextBlock>
+                        </MenuItem.Header>
+                    </MenuItem>
+                    <MenuItem x:Name="settingsItem">
+                        <MenuItem.Header>
+                            <TextBlock Classes="NerdFont"></TextBlock>
+                        </MenuItem.Header>
+                        <MenuItem x:Name="langItem">
+                            <MenuItem.Header>
+                                <TextBlock Classes="NerdFont">󰗊</TextBlock>
+                            </MenuItem.Header>
+                            <MenuItem x:Name="enItem" ToggleType="Radio" GroupName="lang" Command="{Binding EnableEnCommand}">
+                                <MenuItem.Header>
+                                    <TextBlock Classes="NerdFont">English</TextBlock>
+                                </MenuItem.Header>
+                            </MenuItem>
+                            <MenuItem x:Name="frItem" ToggleType="Radio" GroupName="lang" Command="{Binding EnableFrCommand}">
+                                <MenuItem.Header>
+                                    <TextBlock Classes="NerdFont">Français</TextBlock>
+                                </MenuItem.Header>
+                            </MenuItem>
+                            <MenuItem x:Name="esItem" ToggleType="Radio" GroupName="lang" Command="{Binding EnableEsCommand}">
+                                <MenuItem.Header>
+                                    <TextBlock Classes="NerdFont">Español</TextBlock>
+                                </MenuItem.Header>
+                            </MenuItem>
+                        </MenuItem>
+                        <MenuItem x:Name="themeItem">
+                            <MenuItem.Header>
+                                <TextBlock Classes="NerdFont">󰏘</TextBlock>
+                            </MenuItem.Header>
+                            <MenuItem x:Name="whiteItem" ToggleType="Radio" GroupName="Theme" Command="{Binding WhiteTheme}">
+                                <MenuItem.Header>
+                                    <TextBlock Classes="ManaSymbol"></TextBlock>
+                                </MenuItem.Header>
+                            </MenuItem>
+                            <MenuItem x:Name="blueItem" ToggleType="Radio" GroupName="Theme" Command="{Binding BlueTheme}">
+                                <MenuItem.Header>
+                                    <TextBlock Classes="ManaSymbol"></TextBlock>
+                                </MenuItem.Header>
+                            </MenuItem>
+                            <MenuItem x:Name="blackItem" ToggleType="Radio" GroupName="Theme" Command="{Binding BlackTheme}">
+                                <MenuItem.Header>
+                                    <TextBlock Classes="ManaSymbol"></TextBlock>
+                                </MenuItem.Header>
+                            </MenuItem>
+                            <MenuItem x:Name="redItem" ToggleType="Radio" GroupName="Theme" Command="{Binding RedTheme}">
+                                <MenuItem.Header>
+                                    <TextBlock Classes="ManaSymbol"></TextBlock>
+                                </MenuItem.Header>
+                            </MenuItem>
+                            <MenuItem x:Name="greenItem" ToggleType="Radio" GroupName="Theme" Command="{Binding GreenTheme}">
+                                <MenuItem.Header>
+                                    <TextBlock Classes="ManaSymbol"></TextBlock>
+                                </MenuItem.Header>
+                            </MenuItem>
                         </MenuItem>
                     </MenuItem>
-                    <MenuItem x:Name="priceUpdateItem" FontFamily="avares://Codex/Assets/NerdFont/#Symbols Nerd Font" Header="" Click="UpdatePrices"/>
+                    <MenuItem x:Name="priceUpdateItem" Click="UpdatePrices">
+                        <MenuItem.Header>
+                            <TextBlock Classes="NerdFont"></TextBlock>
+                        </MenuItem.Header>
+                    </MenuItem>
                 </Menu>
             </DockPanel>
             <TextBlock Text="{Binding BinderLabel}" Classes="title"/>

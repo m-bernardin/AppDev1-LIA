@@ -18,7 +18,23 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary>
                     <FontFamily x:Key="Quattrocento">
-                        avares://Codex/Assets/Quattrocento#Quattrocento
+                        avares://Codex/Assets/Fonts#Quattrocento
+                    </FontFamily>
+                </ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary>
+                    <FontFamily x:Key="Mana">
+                        avares://Codex/Assets/Fonts#Mana
+                    </FontFamily>
+                </ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary>
+                    <FontFamily x:Key="NerdFont">
+                        avares://Codex/Assets/Fonts#Symbols Nerd Font
                     </FontFamily>
                 </ResourceDictionary>
             </ResourceDictionary.MergedDictionaries>
@@ -61,6 +77,14 @@
         <Style Selector="TextBlock">
             <Setter Property="FontFamily" Value="{StaticResource Quattrocento}"/>
             <Setter Property="Foreground" Value="{DynamicResource palleteLight}"/>
+            <Style Selector="^.ManaSymbol">
+                <Setter Property="FontFamily" Value="{StaticResource Mana}"/>
+            </Style>
+            <Style Selector="^.NerdFont">
+                <Setter Property="FontFamily" Value="{StaticResource NerdFont}"/>
+            </Style>
+        </Style>
+        <Style Selector="MenuItem /template/ ContentPresenter#PART_HeaderPresenter">
         </Style>
         <Style Selector="TextBlock.deckTitle">
             <Setter Property="TextAlignment" Value="Center"/>
