@@ -115,8 +115,7 @@ public class Database{
             using var addCollections=connection.CreateCommand();
             addCollections.CommandText="INSERT INTO Collections(collectionId,name,type,imageUrl) VALUES(1,'Collection','BINDER',''),(2,'Wishlist','BINDER','')";
             addCollections.ExecuteNonQuery();
-        }catch (SqliteException e){
-            Console.WriteLine(e);
+        }catch (SqliteException){
         }
     }
     public static string GetDBSource(){
