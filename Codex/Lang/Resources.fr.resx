@@ -47,6 +47,9 @@
   <data name="Collection.addToggle">
     <value>Ajouter des Cartes</value>
   </data>
+  <data name="Collection.addButton">
+    <value>Ajouter</value>
+  </data>
   <data name="Collection.addDisable">
     <value>Parcourir les cartes</value>
   </data>

@@ -22,6 +22,7 @@ public partial class CollectionViewModel : ViewModelBase{
     [ObservableProperty]
     private string _legality = string.Empty;
     public string AddCardButtonText => AddMode? Localization["Collection.addDisable"]:Localization["Collection.addToggle"];
+    public string AddToCOllectionText => Localization["Collection.addButton"];
     public string DateAddedLabel => Localization["Collection.dateAdded"];
     public string SetFaceImageButtonText => Localization["Collection.setFaceImageButton"];
     public string RemoveButtonText => Localization["Collection.removeButton"];
@@ -48,7 +49,7 @@ public partial class CollectionViewModel : ViewModelBase{
             content.Children.Add(title);
             if (AddMode){
                 Button addButton = new Button{
-                    Content = AddCardButtonText,
+                    Content = AddToCOllectionText,
                 };
                 addButton.Classes.Add("modifyButton");
                 addButton.Click += (_, _) =>{
@@ -67,6 +68,7 @@ public partial class CollectionViewModel : ViewModelBase{
                 removeButton.Classes.Add("modifyButton");
                 removeButton.Click += (_, _) => CollectionsDao.RemoveCardFromCollection(card.Id, Session.Get().CurrentCollectionId);
                 content.Children.Add(removeButton);
+
             }
             if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("DECK")){
                 Button premierButton=new Button{

@@ -63,27 +63,27 @@
                             <MenuItem.Header>
                                 <TextBlock Classes="NerdFont">󰏘</TextBlock>
                             </MenuItem.Header>
-                            <MenuItem x:Name="whiteItem" ToggleType="Radio" GroupName="Theme" Command="{Binding WhiteTheme}">
+                            <MenuItem x:Name="whiteItem" ToggleType="Radio" GroupName="Theme" Command="{Binding WhiteThemeCommand}">
                                 <MenuItem.Header>
                                     <TextBlock Classes="ManaSymbol"></TextBlock>
                                 </MenuItem.Header>
                             </MenuItem>
-                            <MenuItem x:Name="blueItem" ToggleType="Radio" GroupName="Theme" Command="{Binding BlueTheme}">
+                            <MenuItem x:Name="blueItem" ToggleType="Radio" GroupName="Theme" Command="{Binding BlueThemeCommand}">
                                 <MenuItem.Header>
                                     <TextBlock Classes="ManaSymbol"></TextBlock>
                                 </MenuItem.Header>
                             </MenuItem>
-                            <MenuItem x:Name="blackItem" ToggleType="Radio" GroupName="Theme" Command="{Binding BlackTheme}">
+                            <MenuItem x:Name="blackItem" ToggleType="Radio" GroupName="Theme" Command="{Binding BlackThemeCommand}">
                                 <MenuItem.Header>
                                     <TextBlock Classes="ManaSymbol"></TextBlock>
                                 </MenuItem.Header>
                             </MenuItem>
-                            <MenuItem x:Name="redItem" ToggleType="Radio" GroupName="Theme" Command="{Binding RedTheme}">
+                            <MenuItem x:Name="redItem" ToggleType="Radio" GroupName="Theme" Command="{Binding RedThemeCommand}">
                                 <MenuItem.Header>
                                     <TextBlock Classes="ManaSymbol"></TextBlock>
                                 </MenuItem.Header>
                             </MenuItem>
-                            <MenuItem x:Name="greenItem" ToggleType="Radio" GroupName="Theme" Command="{Binding GreenTheme}">
+                            <MenuItem x:Name="greenItem" ToggleType="Radio" GroupName="Theme" Command="{Binding GreenThemeCommand}">
                                 <MenuItem.Header>
                                     <TextBlock Classes="ManaSymbol"></TextBlock>
                                 </MenuItem.Header>
