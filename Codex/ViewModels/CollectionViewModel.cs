@@ -11,7 +11,9 @@ using CommunityToolkit.Mvvm.ComponentModel;
 namespace Codex.ViewModels;
 
 public partial class CollectionViewModel : ViewModelBase{
-    public bool AddMode{get;set;}
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(AddCardButtonText))]
+    private bool _addMode;
     public LocalizationService Localization { get; } = new();
     [ObservableProperty]
     private string _searchText = string.Empty;
@@ -19,7 +21,7 @@ public partial class CollectionViewModel : ViewModelBase{
     private string _importText = string.Empty;
     [ObservableProperty]
     private string _legality = string.Empty;
-    public string AddCardButtonText => Localization["Collection.addToggle"];
+    public string AddCardButtonText => AddMode? Localization["Collection.addDisable"]:Localization["Collection.addToggle"];
     public string DateAddedLabel => Localization["Collection.dateAdded"];
     public string SetFaceImageButtonText => Localization["Collection.setFaceImageButton"];
     public string RemoveButtonText => Localization["Collection.removeButton"];
@@ -73,6 +75,7 @@ public partial class CollectionViewModel : ViewModelBase{
                 premierButton.Classes.Add("modifyButton");
                 premierButton.Click+=(_,_)=>CollectionsDao.TogglePremiereCard(Session.Get().CurrentCollectionId,card.Id);
                 content.Children.Add(premierButton);
+                if(CollectionsDao.IsPremier(card.Id,Session.Get().CurrentCollectionId)) build.Classes.Add("premier");
             }
             if (Session.Get().CurrentCollectionId != 1&&Session.Get().CurrentCollectionId != 2){
                 Button setFaceImageButton=new Button{

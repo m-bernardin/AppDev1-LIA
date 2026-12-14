@@ -259,4 +259,19 @@ public class CollectionsDao{
         }
         return null;
     }
+    public static bool IsPremier(int cardId,int deckId)
+    {
+        using var connection=new SqliteConnection(Database.GetDBSource());
+        connection.Open();
+        using var get=connection.CreateCommand();
+        get.CommandText="SELECT premier FROM CardLinks WHERE cardId=$cardId AND collectionId=$deckId;";
+        get.Parameters.AddWithValue("$cardId",cardId);
+        get.Parameters.AddWithValue("$deckId",deckId);
+        using var reader=get.ExecuteReader();
+        if (reader.Read())
+        {
+            return reader.GetBoolean(0);
+        }
+        return false;
+    }
 }

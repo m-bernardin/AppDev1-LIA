@@ -47,6 +47,9 @@
   <data name="Collection.addToggle">
     <value>Añadir tarjetas</value>
   </data>
+  <data name="Collection.addDisable">
+    <value>Ver tarjetas</value>
+  </data>
   <data name="Collection.dateAdded">
     <value>Agregado:</value>
   </data>
