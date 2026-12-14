@@ -25,7 +25,12 @@ public partial class MainViewModel : ViewModelBase{
     public string AddFormatPromptLabel => Localization["Main.addFormatPrompt"];
     public string AddConfirmLabel => Localization["Main.addConfirm"];
     public string PlaceholderLabel => Localization["Main.addPlaceholder"];
+    public MainWindow View{get;set;}
 
+    public MainViewModel(MainWindow view)
+    {
+        View=view;
+    }
     public List<Button> BuildBinders(){
         List<CardCollection> collections=new List<CardCollection>();
         List<Binder> binders=CollectionsDao.GetBinders();
@@ -96,6 +101,8 @@ public partial class MainViewModel : ViewModelBase{
             if(nameBox.Text!=""){
                 MakeCollectionCommand.Execute((type,nameBox.Text));
                 nameBox.Text="";
+                View.LoadBinders();
+                View.LoadDecks();
             }
             else Console.WriteLine("empty value...");
         };

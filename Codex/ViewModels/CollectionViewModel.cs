@@ -6,6 +6,7 @@ using Avalonia.Media;
 using Codex.Classes;
 using Codex.DAOs;
 using Codex.Lang;
+using Codex.Views;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Codex.ViewModels;
@@ -33,6 +34,11 @@ public partial class CollectionViewModel : ViewModelBase{
     public string ImportCSVPlaceholderText => Localization["Collection.CSVPlaceholder"];
     public string QuickAddText => Localization["Collection.quickAdd"];
     public bool CanImportFiles => Session.Get().CurrentCollectionId == 1;
+    public CollectionWindow View{get;set;}
+    public CollectionViewModel(CollectionWindow view)
+    {
+        View=view;
+    }
     public List<Button> BuildCards(List<Card> cards){
         List<Button> boxes=new List<Button>();
         foreach(Card card in cards){
@@ -66,16 +72,21 @@ public partial class CollectionViewModel : ViewModelBase{
                     Content = RemoveButtonText,
                 };
                 removeButton.Classes.Add("modifyButton");
-                removeButton.Click += (_, _) => CollectionsDao.RemoveCardFromCollection(card.Id, Session.Get().CurrentCollectionId);
+                removeButton.Click += (_, _) => {
+                    CollectionsDao.RemoveCardFromCollection(card.Id, Session.Get().CurrentCollectionId);
+                    View.LoadCards(GetCards());
+                };
                 content.Children.Add(removeButton);
-
             }
             if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("DECK")){
                 Button premierButton=new Button{
                     Content=PremierToggleText,
                 };
                 premierButton.Classes.Add("modifyButton");
-                premierButton.Click+=(_,_)=>CollectionsDao.TogglePremiereCard(Session.Get().CurrentCollectionId,card.Id);
+                premierButton.Click+=(_,_)=>{
+                    CollectionsDao.TogglePremiereCard(Session.Get().CurrentCollectionId,card.Id);
+                    View.LoadCards(GetCards());
+                };
                 content.Children.Add(premierButton);
                 if(CollectionsDao.IsPremier(card.Id,Session.Get().CurrentCollectionId)) build.Classes.Add("premier");
             }

@@ -11,7 +11,7 @@ public partial class CollectionWindow : Window{
     private CollectionViewModel vm;
     public CollectionWindow(){
         InitializeComponent();
-        vm=new CollectionViewModel();
+        vm=new CollectionViewModel(this);
         this.DataContext=vm;
         vm.AddMode=false;
         this.titleLabel.Text=CollectionsDao.GetCollectionName(Session.Get().CurrentCollectionId);
@@ -21,21 +21,19 @@ public partial class CollectionWindow : Window{
     private void InitializeCards(){
         LoadCards(vm.GetCards());
     }
-    private void LoadCards(List<Card> cards){
+    public void LoadCards(List<Card> cards){
+        cardsPanel.Children.Clear();
         foreach(Button cardBox in vm.BuildCards(cards))cardsPanel.Children.Add(cardBox);
     }
     private void ToggleAddMode(object sender, Avalonia.Interactivity.RoutedEventArgs e){
         vm.ToggleAddMode();
-        cardsPanel.Children.Clear();
         LoadCards(vm.GetCards());
     }
-    private void FinishEnter(object sender, Avalonia.Interactivity.RoutedEventArgs e){
-        cardsPanel.Children.Clear();
+    private void FinishEnter(object sender, Avalonia.Interactivity.RoutedEventArgs e){ 
         LoadCards(vm.GetCards());
     }
     public void ImportCsv(object sender, Avalonia.Interactivity.RoutedEventArgs e){
         vm.ImportCardsFromCsv();
-        cardsPanel.Children.Clear();
         LoadCards(vm.GetCards());
     }
 }
