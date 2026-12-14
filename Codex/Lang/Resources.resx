@@ -71,4 +71,7 @@
   <data name="Collection.CSVPlaceholder">
     <value>Paste CSV here...</value>
   </data>
+  <data name="Collection.quickAdd">
+    <value>Add to collection</value>
+  </data>
 </root>

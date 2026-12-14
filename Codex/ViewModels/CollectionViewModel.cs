@@ -28,6 +28,7 @@ public partial class CollectionViewModel : ViewModelBase{
     public string PremierToggleText => Localization["Collection.premierToggle"];
     public string ImportCSVText => Localization["Collection.importCSV"];
     public string ImportCSVPlaceholderText => Localization["Collection.CSVPlaceholder"];
+    public string QuickAddText => Localization["Collection.quickAdd"];
     public bool CanImportFiles => Session.Get().CurrentCollectionId == 1;
     public List<Button> BuildCards(List<Card> cards){
         List<Button> boxes=new List<Button>();
@@ -73,7 +74,7 @@ public partial class CollectionViewModel : ViewModelBase{
                 premierButton.Click+=(_,_)=>CollectionsDao.TogglePremiereCard(Session.Get().CurrentCollectionId,card.Id);
                 content.Children.Add(premierButton);
             }
-            if (Session.Get().CurrentCollectionId != 1){
+            if (Session.Get().CurrentCollectionId != 1&&Session.Get().CurrentCollectionId != 2){
                 Button setFaceImageButton=new Button{
                     Content=SetFaceImageButtonText,
                 };
@@ -91,6 +92,16 @@ public partial class CollectionViewModel : ViewModelBase{
                     }
                 };
                 content.Children.Add(setFaceImageButton);
+            }
+            else if(Session.Get().CurrentCollectionId == 2&&!AddMode)
+            {
+                Button quickAdd=new Button{Content=QuickAddText,};
+                quickAdd.Click += (_, _) =>
+                {
+                    CollectionsDao.RemoveCardFromCollection(card.Id,2);
+                    CollectionsDao.AddCardToCollection(card.Id,1,false);
+                };
+                content.Children.Add(quickAdd);
             }
             if(Session.Get().CurrentCollectionId==1)build.Flyout=BuildFlyout(card);
             build.Content=content;
@@ -126,7 +137,7 @@ public partial class CollectionViewModel : ViewModelBase{
         }
         else{
             if(SearchText==null||SearchText=="")return new List<Card>();
-            else if (Session.Get().CurrentCollectionId == 1)return ScryfallCall.SearchCards(SearchText);
+            else if (Session.Get().CurrentCollectionId == 1 ||Session.Get().CurrentCollectionId == 2)return ScryfallCall.SearchCards(SearchText);
             else return QueryInterpreter.Search(1,SearchText);
         }
     }

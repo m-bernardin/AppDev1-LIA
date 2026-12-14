@@ -71,4 +71,7 @@
   <data name="Collection.CSVPlaceholder">
     <value>Coller le fichier ici...</value>
   </data>
+  <data name="Collection.quickAdd">
+    <value>Ajouter à votre collection</value>
+  </data>
 </root>
