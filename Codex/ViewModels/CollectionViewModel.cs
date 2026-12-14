@@ -117,7 +117,12 @@ public partial class CollectionViewModel : ViewModelBase{
             }
             else if(Session.Get().CurrentCollectionId == 2&&!AddMode)
             {
-                Button quickAdd=new Button{Content=QuickAddText,};
+                Button quickAdd=new Button();
+                TextBlock quickAddText=new TextBlock{
+                    Text=QuickAddText
+                };
+                quickAdd.Content=quickAddText;
+                quickAdd.Classes.Add("modifyButton");
                 quickAdd.Click += (_, _) =>
                 {
                     CollectionsDao.RemoveCardFromCollection(card.Id,2);
