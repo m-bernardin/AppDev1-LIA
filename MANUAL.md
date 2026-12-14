@@ -14,15 +14,18 @@ Additionally, ***Codex*** leverages the powerful *Scryfall* MTG search engine fo
 To run this project, simply open the project in your IDE and type the command *dotnet run*.
 
 ## Feature List
-- Card organization with Binders & Decks
+- Card organization through Binders & Decks
+- Card wishlist tracking
 - Deck format legality checking
 - Card price and price change tracking
-- Easy card searching and importing using the *Scryfall* API and search syntax
-- Mass card import from CSV files
-- Local SQLite database
+- Easy card searching and importing 
+    - Using *Scryfall* [search syntax](https://scryfall.com/docs/syntax) 
+    - Search through anything using the tags *o:* and *t:*
+    - In collection or wishlist, find cards to add using the full *Scryfall* search syntax
+    - Quick add from wishlist to collection
+- Local SQLite database stores all app info
 - Interface localized to Canadian English, Canadian French, and Spanish
-- Visual appearance customization
-- Card wishlist tracking
+- Themes for each of the colour of *Magic: The Gathering*
 
 ## Interface Guide
 ### Main window
