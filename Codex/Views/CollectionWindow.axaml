@@ -25,9 +25,11 @@
             <TextBox x:Name="searchBox" TextAlignment="Center" Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="t:book o:spell t:creature" LostFocus="FinishEnter" />
             <TextBlock x:Name="legalityLabel" Text="{Binding Legality}"/>
             <TextBox x:Name="importBox" TextAlignment="Center" Text="{Binding ImportText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="{Binding ImportCSVPlaceholderText}" IsVisible="{Binding CanImportFiles}"/>
-            <Button Content="{Binding ImportCSVText}"
-            IsVisible="{Binding CanImportFiles}"
-            Click="ImportCsv"/>
+            <Button IsVisible="{Binding CanImportFiles}" Click="ImportCsv">
+                <Button.Content>
+                    <TextBlock Text="{Binding ImportCSVText}"/>
+                </Button.Content>
+            </Button>
         </WrapPanel>
         <WrapPanel x:Name="cardsPanel"/>
     </StackPanel>
