@@ -20,7 +20,7 @@ To run this project, simply open the project in your IDE and type the command *d
 - Card price and price change tracking
 - Easy card searching and importing 
     - Using *Scryfall* [search syntax](https://scryfall.com/docs/syntax) 
-    - Search through anything using the tags *o:* and *t:*
+    - Search through anything using the tags *o:* and *t:* (o searches for rules text ex: o:draw, and t searches for type ex: t:dragon)
     - In collection or wishlist, find cards to add using the full *Scryfall* search syntax
     - Quick add from wishlist to collection
 - Local SQLite database stores all app info
