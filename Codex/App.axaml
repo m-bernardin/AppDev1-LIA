@@ -83,18 +83,18 @@
             <Style Selector="^.NerdFont">
                 <Setter Property="FontFamily" Value="{StaticResource NerdFont}"/>
             </Style>
+            <Style Selector="^.title">
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="FontSize" Value="35"/>
+            </Style>
+            <Style Selector="^.cardTitle">
+                <Setter Property="TextAlignment" Value="Center"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+            </Style>
         </Style>
         <Style Selector="MenuItem /template/ ContentPresenter#PART_HeaderPresenter">
         </Style>
         <Style Selector="TextBlock.deckTitle">
-            <Setter Property="TextAlignment" Value="Center"/>
-            <Setter Property="TextWrapping" Value="Wrap"/>
-        </Style>
-        <Style Selector="TextBlock.title">
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="FontSize" Value="35"/>
-        </Style>
-        <Style Selector="TextBlock.cardTitle">
             <Setter Property="TextAlignment" Value="Center"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
@@ -106,16 +106,36 @@
             <Style Selector="^:pointerover TextBlock">
                 <Setter Property="Foreground" Value="{DynamicResource palleteMedium}"/>
             </Style>
-        </Style>
-        <Style Selector="Button.card">
-            <Setter Property="Width" Value="200"/>
-            <Setter Property="MinHeight" Value="350"/>
-            <Setter Property="Margin" Value="5"/>
-            <Setter Property="Padding" Value="4"/>
-        </Style>
-        <Style Selector="Button.modifyButton">
-            <Setter Property="HorizontalAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="0 5 0 0"/>
+            <Style Selector="^:pointerover Border">
+                <Setter Property="BorderBrush" Value="{DynamicResource palleteMedium}"/>
+            </Style>
+            <Style Selector="^:pointerover .modifyButton:not(:pointerover) /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource palleteMedium}"/>
+            </Style>
+            <Style Selector="^:pointerover .modifyButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                <Setter Property="Background" Value="{DynamicResource palleteHeavy}"/>
+            </Style>
+            <Style Selector="^.card">
+                <Setter Property="Width" Value="200"/>
+                <Setter Property="MinHeight" Value="350"/>
+                <Setter Property="Margin" Value="5"/>
+                <Setter Property="Padding" Value="4"/>
+            </Style>
+            <Style Selector="^.modifyButton">
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="Margin" Value="0 5 0 0"/>
+                <Setter Property="Background" Value="{DynamicResource palleteLight}"/>
+                <Style Selector="^:pointerover TextBlock">
+                    <Setter Property="Foreground" Value="{DynamicResource palleteLight}"/>
+                </Style>
+                <Style Selector="^:not(:pointerover) TextBlock">
+                    <Setter Property="Foreground" Value="{DynamicResource palleteMedium}"/>
+                </Style>
+            </Style>
+            <Style Selector="^ Border">
+                <Setter Property="BorderThickness" Value="3"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource palleteLight}"/>
+            </Style>
         </Style>
         <Style Selector="Image.cardImage">
             <Setter Property="Width" Value="150"/>
@@ -124,6 +144,26 @@
         </Style>
         <Style Selector="ScrollViewer">
             <Setter Property="Background" Value="{DynamicResource palleteHeavy}"/>
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="Foreground" Value="{DynamicResource palleteLight}"/>
+            <Setter Property="WatermarkForeground" Value="{DynamicResource palleteLight}"/>
+            <Style Selector="^ /template/ ScrollViewer TextPresenter">
+                <Setter Property="Background" Value="{DynamicResource palleteMedium}"/>
+            </Style>
+            <Style Selector="^ /template/ Border#PART_BorderElement">
+                <Setter Property="Background" Value="{DynamicResource palleteMedium}"/>
+            </Style>
+            <Style Selector="^:focus,^:pointerover">
+                <Setter Property="Foreground" Value="{DynamicResource palleteMedium}"/>
+            <Setter Property="WatermarkForeground" Value="{DynamicResource palleteMedium}"/>
+                <Style Selector="^ /template/ ScrollViewer TextPresenter">
+                    <Setter Property="Background" Value="{DynamicResource palleteLight}"/>
+                </Style>
+                <Style Selector="^ /template/ Border#PART_BorderElement">
+                    <Setter Property="Background" Value="{DynamicResource palleteLight}"/>
+                </Style>
+            </Style>
         </Style>
     </Application.Styles>
 </Application>

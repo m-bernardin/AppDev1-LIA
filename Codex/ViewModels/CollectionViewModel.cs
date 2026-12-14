@@ -54,9 +54,16 @@ public partial class CollectionViewModel : ViewModelBase{
             content.Children.Add(image);
             content.Children.Add(title);
             if (AddMode){
+<<<<<<< HEAD
+                Button addButton = new Button();
+                TextBlock addButtonText=new TextBlock{
+                    Text=AddCardButtonText
+=======
                 Button addButton = new Button{
                     Content = AddToCOllectionText,
+>>>>>>> dcd287faf207c945f0408aed30e1b2043e86841f
                 };
+                addButton.Content=addButtonText;
                 addButton.Classes.Add("modifyButton");
                 addButton.Click += (_, _) =>{
                     if(Session.Get().CurrentCollectionId==1||Session.Get().CurrentCollectionId==2){
@@ -68,9 +75,11 @@ public partial class CollectionViewModel : ViewModelBase{
                 content.Children.Add(addButton);
             }
             else{
-                Button removeButton = new Button{
-                    Content = RemoveButtonText,
+                Button removeButton = new Button();
+                TextBlock removeButtonText=new TextBlock{
+                    Text=RemoveButtonText
                 };
+                removeButton.Content=removeButtonText;
                 removeButton.Classes.Add("modifyButton");
                 removeButton.Click += (_, _) => {
                     CollectionsDao.RemoveCardFromCollection(card.Id, Session.Get().CurrentCollectionId);
@@ -79,9 +88,11 @@ public partial class CollectionViewModel : ViewModelBase{
                 content.Children.Add(removeButton);
             }
             if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("DECK")){
-                Button premierButton=new Button{
-                    Content=PremierToggleText,
+                Button premierButton=new Button();
+                TextBlock premierButtonText=new TextBlock{
+                    Text=PremierToggleText
                 };
+                premierButton.Content=premierButtonText;
                 premierButton.Classes.Add("modifyButton");
                 premierButton.Click+=(_,_)=>{
                     CollectionsDao.TogglePremiereCard(Session.Get().CurrentCollectionId,card.Id);
@@ -91,9 +102,11 @@ public partial class CollectionViewModel : ViewModelBase{
                 if(CollectionsDao.IsPremier(card.Id,Session.Get().CurrentCollectionId)) build.Classes.Add("premier");
             }
             if (Session.Get().CurrentCollectionId != 1&&Session.Get().CurrentCollectionId != 2){
-                Button setFaceImageButton=new Button{
-                    Content=SetFaceImageButtonText,
+                Button setFaceImageButton=new Button();
+                TextBlock setFaceImageButtonText=new TextBlock{
+                    Text=SetFaceImageButtonText
                 };
+                setFaceImageButton.Content=setFaceImageButtonText;
                 setFaceImageButton.Classes.Add("modifyButton");
                 setFaceImageButton.Click += (_, _)=>{
                     if(CollectionsDao.GetCollectionType(Session.Get().CurrentCollectionId).Equals("BINDER")){
@@ -120,7 +133,12 @@ public partial class CollectionViewModel : ViewModelBase{
                 content.Children.Add(quickAdd);
             }
             if(Session.Get().CurrentCollectionId==1)build.Flyout=BuildFlyout(card);
-            build.Content=content;
+            if(CollectionsDao.IsPremier(card.Id,Session.Get().CurrentCollectionId)){
+                Border border=new Border();
+                border.Child=content;
+                build.Content=border;
+            }
+            else build.Content=content;
             build.Flyout=BuildFlyout(card);
             boxes.Add(build);
         }
