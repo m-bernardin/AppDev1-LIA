@@ -11,6 +11,8 @@ Additionally, ***Codex*** leverages the powerful *Scryfall* MTG search engine fo
 
 ***Codex*** is written in C# with *[Avalonia](https://avaloniaui.net)*.
 
+To run this project, simply open the project in your IDE and type the command *dotnet run*.
+
 ## Feature List
 - Card organization with Binders & Decks
 - Deck format legality checking
@@ -33,6 +35,7 @@ Additionally, ***Codex*** leverages the powerful *Scryfall* MTG search engine fo
 - The moneybag icon fetches the current prices of all cards, but this is very slow due to API call limits.
 ### Collection view
 - "Add Card" allows the user to toggle between viewing and adding cards to the collection
+- Toggling this button will load any changes to the collection (additions or removals of cards), or execution of a search.
 - Cards to be added are searched from Scryfall for Collection and Wishlist, and from collection for other Binders and Decks
 - The search bar allows to input either the name, t: followed by the card type or o: followed by rules text
 -In the collection view, you can input a path to a csv file of cards, which will then be fetched from Scryfall
